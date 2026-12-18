@@ -3,10 +3,10 @@
 
 語感的行事曆跟起步系列不同：沒有固定班別，而是「按月預約」。
 
-規則（2027 版，Eli 2026-11-17 決定改成每月 15 號選課）
+規則（2027 版，Eli 2026-12-18 改成每月 20 號公告班表並開放選課；原本是 15 號 20:00）
 ------------------------------------------------------
-- 每個月 15 號 20:00 開放「下一個月」整個月的選課。
-  例：1/15 開放 2 月的課。2027 年 1 月例外：沿用舊制，2026/12/21 開放。
+- 每個月 20 號公告下個月的班表，並開放「下一個月」整個月的選課。
+  例：1/20 開放 2 月的課。2027 年 1 月例外：沿用舊制，2026/12/21 開放。
 - 休假整段不上課，月曆上標紅字。
 - 每週五 10:00 公開下一週的預告與預習影片（休假日不標）。
 
@@ -33,8 +33,9 @@ HTML = ROOT / 'gokan' / 'index.html'
 
 # ── 年度設定 ────────────────────────────────────────────
 YEAR = 2027
-SELECT_DAY = 15          # 每月幾號開放選課
-SELECT_TIME = '20:00'    # 開放時間
+SELECT_DAY = 20          # 每月幾號公告班表並開放選課
+SELECT_TIME = ''         # 開放時間；Eli 2026-12-18 沒有指定幾點，留空就不顯示（要顯示就填 '20:00'）
+TIME_SP = f' {SELECT_TIME} ' if SELECT_TIME else ''
 # 開放 1 月選課的日子：2027 是交接年，沿用舊制的 2026/12/21（Eli 2026-11-17）
 JAN_SELECT = dt.date(2026, 12, 21)
 # 休假（含頭含尾）。名稱會直接顯示在月曆上
@@ -96,7 +97,7 @@ def cell(d, month, sel):
     if d in sel:
         style = ' style="background:var(--a50);border-left:3px solid var(--a500);padding-left:4px"'
         inner += (f'<div class="cal-evt cal-keep" style="color:var(--a500);font-weight:700">'
-                  f'⭐ {SELECT_TIME} 開放選課<br>（{next_month(d)} 月課程）</div>')
+                  f'⭐{TIME_SP or " "}公告班表・開放選課<br>（{next_month(d)} 月課程）</div>')
     if d.weekday() == 4 and not hol:
         inner += '<div class="cal-evt cal-evt-hi">10:00 下週預習影片</div>'
     return f'    <div class="{cls}"{style}>{inner}</div>'
@@ -116,7 +117,7 @@ def month_section(month, sel):
 <div class="si" style="padding:8px 22px calc(var(--ctrl-h) + 4px)">
   <div style="flex-shrink:0;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
     <div style="font-size:clamp(20px,3vw,32px);font-weight:800;color:var(--n800)">{name}</div>
-    <div style="font-size:14px;color:var(--text-muted)">每月 {SELECT_DAY} 號 {SELECT_TIME} 開放下個月選課　<span style="font-size:clamp(18px,2.6vw,28px);font-weight:800;color:var(--p500);margin-left:8px">{YEAR}</span></div>
+    <div style="font-size:14px;color:var(--text-muted)">每月 {SELECT_DAY} 號{TIME_SP}公告班表並開放下個月選課　<span style="font-size:clamp(18px,2.6vw,28px);font-weight:800;color:var(--p500);margin-left:8px">{YEAR}</span></div>
   </div>
   <div style="flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto repeat({rows},1fr);gap:1px;background:var(--border);padding:1px;border-radius:4px">
 {head}
@@ -139,11 +140,11 @@ def key_block(sel):
         f'        <li><span class="ri">🏖️</span><div><strong>{name}</strong>　{a.month}/{a.day} – {b.month}/{b.day}</div></li>'
         for a, b, name in HOLIDAYS if b.year >= YEAR and a.year <= YEAR)
     return f'''    <div class="col">
-      <h3>⭐ 選課開放日（每月 {SELECT_DAY} 號 {SELECT_TIME}）</h3>
+      <h3>⭐ 班表公告・選課開放日（每月 {SELECT_DAY} 號{TIME_SP.rstrip()}）</h3>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
 {sel_li}
       </div>
-      <div class="note" style="margin-top:8px">每月 {SELECT_DAY} 號開放後，可一次預約下一個月整個月的口說課</div>
+      <div class="note" style="margin-top:8px">每月 {SELECT_DAY} 號公告下個月班表並開放選課，可一次預約下一個月整個月的口說課</div>
     </div>
     <div class="col">
       <h3>🏖️ 休假（這幾天不上課）</h3>
@@ -183,7 +184,7 @@ def main():
     src = replace(src, 'GOKAN-KEY', key_block(sel))
     HTML.write_text(src, encoding='utf-8')
 
-    print(f'{YEAR} 語感練功坊行事曆｜每月 {SELECT_DAY} 號 {SELECT_TIME} 開放下個月選課')
+    print(f'{YEAR} 語感練功坊行事曆｜每月 {SELECT_DAY} 號{TIME_SP}公告班表並開放下個月選課')
     for d in sel:
         warn = f'　⚠️ 落在{holiday_of(d)}' if holiday_of(d) else ''
         print(f'  選課　{d}（{WD_ZH[d.weekday()]}）→ {next_month(d)} 月{warn}')
