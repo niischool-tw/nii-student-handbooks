@@ -500,7 +500,7 @@ function cal(){
   let h = '<tr>' + '<td></td>'.repeat(lead);
   for (let i = 1; i <= n; i++) {
     const d = new Date(YEAR, cm, i), k = iso(d), off = HOLIDAYS.some(([a,b]) => k >= a && k <= b);
-    const tags = []; if (off) tags.push(['停課','泥日停課']); if (i === SELECT_DAY) tags.push(['開放<wbr>預約', `開放預約<wbr>${(cm+1)%12+1}月課程`]); if (d.getDay() === 5 && !off) tags.push(['預習<wbr>影片','公開下週<wbr>預習影片']);
+    const tags = []; if (off) tags.push(['泥日<wbr>停課','泥日停課']); if (i === SELECT_DAY) tags.push(['開放<wbr>預約', `開放預約<wbr>${(cm+1)%12+1}月課程`]); if (d.getDay() === 5 && !off) tags.push(['預習<wbr>影片','公開下週<wbr>預習影片']);
     h += `<td class="${off ? 'off' : i === SELECT_DAY ? 'open' : tags.length ? 'vid' : ''}">${i}${tags.map(t => `<span><i>${t[0]}</i><b>${t[1]}</b></span>`).join('')}</td>`;
     if (d.getDay() === 0 && i < n) h += '</tr><tr>';
   }

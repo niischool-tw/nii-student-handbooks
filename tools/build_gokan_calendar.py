@@ -7,8 +7,8 @@
 ------------------------------------------------------
 - 每個月 20 號公告下個月的班表，並開放「下一個月」整個月的選課。
   例：1/20 開放 2 月的課。2027 年 1 月例外：沿用舊制，2026/12/21 開放。
-- 休假整段不上課，月曆上標紅字。
-- 每週五 10:00 公開下一週的預告與預習影片（休假日不標）。
+- 停課整段不上課，月曆上標紅字。
+- 每週五 10:00 公開下一週的預告與預習影片（停課日不標）。
 
 怎麼跑
 ------
@@ -16,8 +16,8 @@
 
 會改寫 gokan/index.html 裡兩段標記之間的內容：
     <!-- GOKAN-CAL:START --> ... <!-- GOKAN-CAL:END -->        十二個月的月曆頁
-    <!-- GOKAN-KEY:START --> ... <!-- GOKAN-KEY:END -->        「行事曆重點」頁的選課日與休假表
-跑幾次結果都一樣，不會疊加。跑完會印出每個選課日與休假，並自動驗證。
+    <!-- GOKAN-KEY:START --> ... <!-- GOKAN-KEY:END -->        「行事曆重點」頁的選課日與停課表
+跑幾次結果都一樣，不會疊加。跑完會印出每個選課日與停課，並自動驗證。
 
 新年度要改哪裡
 --------------
@@ -38,14 +38,16 @@ SELECT_TIME = ''         # 開放時間；Eli 2026-12-18 沒有指定幾點，�
 TIME_SP = f' {SELECT_TIME} ' if SELECT_TIME else ''
 # 開放 1 月選課的日子：2027 是交接年，沿用舊制的 2026/12/21（Eli 2026-11-17）
 JAN_SELECT = dt.date(2026, 12, 21)
-# 休假（含頭含尾）。名稱會直接顯示在月曆上
+# 月曆上停課日顯示的字（Eli 2026-12-23 指定，不寫「停課」）
+CLOSED = '泥日停課'
+# 停課（含頭含尾）。名稱顯示在「行事曆重點」頁，月曆上一律顯示 CLOSED
 # 來源：Drive「課程_日文讀書會_工作時程」→「課程時程表」分頁，標紅色的停課日
 #（Eli 2026-11-17 指定）。端午、中秋、國慶等單日國定假日照常上課。
 HOLIDAYS = [
-    (dt.date(2026, 12, 28), dt.date(2027, 1, 3), '跨年休假'),
-    (dt.date(2027, 2, 4), dt.date(2027, 2, 10), '春節休假'),
-    (dt.date(2027, 4, 1), dt.date(2027, 4, 7), '清明休假'),
-    (dt.date(2027, 12, 27), dt.date(2028, 1, 2), '跨年休假'),
+    (dt.date(2026, 12, 28), dt.date(2027, 1, 3), '跨年'),
+    (dt.date(2027, 2, 4), dt.date(2027, 2, 10), '春節'),
+    (dt.date(2027, 4, 1), dt.date(2027, 4, 7), '清明'),
+    (dt.date(2027, 12, 27), dt.date(2028, 1, 2), '跨年'),
 ]
 # ────────────────────────────────────────────────────────
 
@@ -93,7 +95,7 @@ def cell(d, month, sel):
     inner = f'<div class="cal-date">{d.day}</div>'
     if hol:
         style = ' style="background:#FDF4FF"'
-        inner += f'<div class="cal-evt" style="color:#DC2626;font-weight:700">{hol}</div>'
+        inner += f'<div class="cal-evt" style="color:#DC2626;font-weight:700;word-break:keep-all">{CLOSED.replace("停課", "<wbr>停課")}</div>'
     if d in sel:
         style = ' style="background:var(--a50);border-left:3px solid var(--a500);padding-left:4px"'
         inner += (f'<div class="cal-evt cal-keep" style="color:var(--a500);font-weight:700">'
@@ -147,7 +149,7 @@ def key_block(sel):
       <div class="note" style="margin-top:8px">每月 {SELECT_DAY} 號公告下個月班表並開放選課，可一次預約下一個月整個月的口說課</div>
     </div>
     <div class="col">
-      <h3>🏖️ 休假（這幾天不上課）</h3>
+      <h3>🏖️ {CLOSED}（這幾天不上課）</h3>
       <ul class="rlist tight" style="margin-top:0">
 {hol_li}
       </ul>
@@ -189,7 +191,7 @@ def main():
         warn = f'　⚠️ 落在{holiday_of(d)}' if holiday_of(d) else ''
         print(f'  選課　{d}（{WD_ZH[d.weekday()]}）→ {next_month(d)} 月{warn}')
     for a, b, name in HOLIDAYS:
-        print(f'  休假　{name}　{a} – {b}')
+        print(f'  停課　{name}　{a} – {b}')
     errs = verify(src, sel)
     if errs:
         print('\n'.join('❌ ' + e for e in errs))
