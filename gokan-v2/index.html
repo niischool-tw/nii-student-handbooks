@@ -17,11 +17,11 @@ button,input{font:inherit;color:inherit}
 [hidden]{display:none!important}
 /* 頁首 */
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-.top>div{max-width:880px;margin:auto;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top>div{max-width:1200px;margin:auto;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top img{height:34px;width:auto;display:block}
 .top nav{display:flex;gap:4px}
 .top nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-size:16px;white-space:nowrap}
-main{max-width:880px;margin:auto;padding:28px 20px 64px}
+main{max-width:1200px;margin:auto;padding:28px 20px 64px}
 /* 首頁 */
 .home h1{font-size:clamp(27px,6vw,38px);line-height:1.3;font-weight:800}
 .kicker{color:var(--mid);font-size:16px;margin-bottom:4px}
@@ -41,7 +41,7 @@ main{max-width:880px;margin:auto;padding:28px 20px 64px}
 .results .row:first-child{border-top:0}
 @media(min-width:720px){.topics{grid-template-columns:1fr 1fr;align-items:start}}
 /* 答案頁 */
-article{max-width:700px;margin:auto}
+@media(min-width:1000px){.topics{grid-template-columns:repeat(3,1fr)}article{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 56px;align-items:start}article>.end{position:sticky;top:84px;margin-top:52px;padding:0;border:0}}
 .back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 article{scroll-margin-top:200px}
 article h1:focus-visible{outline:none}
@@ -87,6 +87,8 @@ body[data-plan=point] .old,body[data-plan=old] .point{display:none!important}
 .cal th,.cal td{padding:5px 2px;text-align:center;font-size:15px;line-height:1.35}
 .cal td{height:60px}
 .cal td span{display:block;font-size:12px;font-weight:700}
+.cal td span{word-break:keep-all;overflow-wrap:normal}.cal i{font-style:normal}.cal b{display:none}
+@media(min-width:720px){.cal td{height:76px}.cal td span{font-size:14px;padding:0 4px}.cal i{display:none}.cal b{display:inline}}
 .cal .off{background:#FDECEA;color:var(--red)}
 .cal .open{background:var(--a100);color:var(--a700)}
 .cal .vid{background:var(--p50);color:var(--p700)}
@@ -118,6 +120,7 @@ body[data-plan=point] .old,body[data-plan=old] .point{display:none!important}
   <div id="browse">
     <p class="next" id="next"></p>
     <div class="topics" id="topics"></div>
+    <p class="help">想從頭到尾看一遍？<a id="full" href="https://nii.school/liangong-2027/">打開完整版學生手冊</a></p>
   </div>
 </section>
 
@@ -148,8 +151,8 @@ body[data-plan=point] .old,body[data-plan=old] .point{display:none!important}
   <h2>行事曆</h2>
   <div class="cal-h"><button type="button" id="cp" aria-label="上個月">‹</button><strong id="ct" aria-live="polite"></strong><button type="button" id="cn" aria-label="下個月">›</button></div>
   <table class="cal"><thead><tr><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>日</th></tr></thead><tbody id="cb"></tbody></table>
-  <p class="help">「選課」是開放下個月預約的日子；「影片」是 10:00 公開下週預習影片的日子。</p>
-  <h2>2027 年休假（不上課）</h2>
+  <p class="help">每週五 10:00 公開下一週的預習影片。停課期間不上課。</p>
+  <h2>2027 年泥日停課</h2>
   <table><tbody id="hol"></tbody></table>
 </article>
 
@@ -418,6 +421,7 @@ arts.forEach(a => {
   a.dataset.text = a.textContent;
   a.insertAdjacentHTML('afterbegin', `<a class="back" href="#">← 回手冊首頁</a><h1 tabindex="-1">${a.dataset.q}</h1>` +
     ('planSwitch' in a.dataset ? `<fieldset class="plan"><legend>你的方案</legend><div><button type="button" data-p="point">點數制</button><button type="button" data-p="old">維持原方案</button></div><small>點數制從 2027/1/4 開始。沒有同意轉換的同學，請選「維持原方案」。</small></fieldset>` : ''));
+  const body = document.createElement('div'); body.append(...a.childNodes); a.append(body);
   a.insertAdjacentHTML('beforeend', `<footer class="end"><h2>相關問題</h2><div class="rel">${a.dataset.r.split(',').map(i => row(byId[i])).join('')}</div>` +
     ('nohelp' in a.dataset ? '' : `<p class="help">還是沒解決？<a href="https://lin.ee/ciPkSvH">問 LINE 客服</a>（週一到週五 09:00–21:00）</p>`) +
     `<div class="btns"><button class="btn sec" type="button" data-copy="${a.id}">複製這題的連結</button></div></footer>`);
@@ -487,7 +491,7 @@ const openDays = [...Array(12)].map((_, m) => new Date(YEAR, m, SELECT_DAY));
 const nx = openDays.find(d => d >= today);
 const msg = nx ? `下次開放預約：<b>${nx.getMonth()+1}/${nx.getDate()}（${WD[nx.getDay()]}）</b>，開放 <b>${(nx.getMonth()+1)%12+1} 月</b>的課` : '';
 ['#next','#next2'].forEach(s => { $(s).innerHTML = msg; $(s).hidden = !msg });
-const md = s => { const d = new Date(s + 'T00:00'); return `${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）` };
+const md = s => { const d = new Date(s + 'T00:00'); return `${d.getFullYear() === YEAR ? '' : d.getFullYear() + '/'}${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）` };
 $('#hol').innerHTML = HOLIDAYS.map(([a,b,n]) => `<tr><th scope="row">${n}</th><td>${md(a)} – ${md(b)}</td></tr>`).join('');
 let cm = today.getFullYear() === YEAR ? today.getMonth() : (today.getFullYear() < YEAR ? 0 : 11);
 function cal(){
@@ -496,13 +500,15 @@ function cal(){
   let h = '<tr>' + '<td></td>'.repeat(lead);
   for (let i = 1; i <= n; i++) {
     const d = new Date(YEAR, cm, i), k = iso(d), off = HOLIDAYS.some(([a,b]) => k >= a && k <= b);
-    const tags = []; if (off) tags.push('休假'); if (i === SELECT_DAY) tags.push('選課'); if (d.getDay() === 5 && !off) tags.push('影片');
-    h += `<td class="${off ? 'off' : i === SELECT_DAY ? 'open' : tags.length ? 'vid' : ''}">${i}${tags.map(t => `<span>${t}</span>`).join('')}</td>`;
+    const tags = []; if (off) tags.push(['停課','泥日停課']); if (i === SELECT_DAY) tags.push(['開放<wbr>預約', `開放預約<wbr>${(cm+1)%12+1}月課程`]); if (d.getDay() === 5 && !off) tags.push(['預習<wbr>影片','公開下週<wbr>預習影片']);
+    h += `<td class="${off ? 'off' : i === SELECT_DAY ? 'open' : tags.length ? 'vid' : ''}">${i}${tags.map(t => `<span><i>${t[0]}</i><b>${t[1]}</b></span>`).join('')}</td>`;
     if (d.getDay() === 0 && i < n) h += '</tr><tr>';
   }
   $('#cb').innerHTML = h + '</tr>';
 }
 $('#cp').onclick = () => { cm--; cal() }; $('#cn').onclick = () => { cm++; cal() };
+/* 本機預覽時，完整版改連本機的 gokan/ */
+if (location.hostname === 'localhost') $('#full').href = '../gokan/';
 cal(); route();
 </script>
 </body>
