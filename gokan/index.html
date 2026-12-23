@@ -253,6 +253,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
 .cal-last{font-size:9px;color:var(--text-muted);font-weight:400}
 @keyframes bloom-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .spin-slow{display:inline-block;animation:bloom-spin 6s linear infinite}
+/* ── 手機版（跟起步、起跑手冊同一套） ── */
+@media (max-width:820px){
+  :root{--nav-h:48px;--ctrl-h:56px}
+  .nav-title{display:none}
+  .si{padding:16px 16px calc(var(--ctrl-h) + 24px);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .h2{font-size:clamp(19px,5vw,24px)}
+  .sub{font-size:16px}
+  .sec-num{font-size:90px!important}
+  /* 多欄一律改單欄，高度自動，內容超過就往下捲 */
+  .toc-cols,.twocol,.cards.c2,.cards.c3,.cklist,.refund-row,.cert-row,.qr-half{grid-template-columns:1fr!important}
+  .toc-cols,.twocol,.cards,.cklist,.refund-row,.cert-row,.qr-half,.rlist,.nsteps,.sflow{flex:0 0 auto!important}
+  .toc-item,.ic,.rb,.ccard,.sbox{flex:0 0 auto}
+  .rb{padding:14px 16px}
+  .sflow{flex-direction:column}
+  .sarrow{display:none}
+  .toc-item{padding:12px 14px}
+}
 </style>
 </head>
 <body>
@@ -310,12 +327,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
     <div class="toc-col">
       <div class="toc-item" onclick="goTo(2)"><span class="toc-num">01</span><span class="toc-lbl">開始上課前 — 課程須知、LINE、Zoom</span></div>
       <div class="toc-item" onclick="goTo(8)"><span class="toc-num">02</span><span class="toc-lbl">課程架構 — 每週學習循環 &amp; 2027 行事曆</span></div>
-      <div class="toc-item" onclick="goTo(23)"><span class="toc-num">03</span><span class="toc-lbl">預約與取消 — 怎麼約、何時能改、缺席</span></div>
+      <div class="toc-item" onclick="goTo(23)"><span class="toc-num">03</span><span class="toc-lbl">點數與預約 — 點數怎麼用、預約、取消、保留學籍</span></div>
     </div>
     <div class="toc-col">
-      <div class="toc-item" onclick="goTo(27)"><span class="toc-num">04</span><span class="toc-lbl">上課與課後 — 預習影片、進教室、錄影、評語</span></div>
-      <div class="toc-item" onclick="goTo(33)"><span class="toc-num">05</span><span class="toc-lbl">退費規定</span></div>
-      <div class="toc-item" onclick="goTo(34)"><span class="toc-num">06</span><span class="toc-lbl">完課證書</span></div>
+      <div class="toc-item" onclick="goTo(29)"><span class="toc-num">04</span><span class="toc-lbl">上課與課後 — 預習影片、進教室、錄影、評語</span></div>
+      <div class="toc-item" onclick="goTo(35)"><span class="toc-num">05</span><span class="toc-lbl">退費規定</span></div>
+      <div class="toc-item" onclick="goTo(37)"><span class="toc-num">06</span><span class="toc-lbl">完課證書</span></div>
     </div>
   </div>
 </div></div></section>
@@ -348,7 +365,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
       <h3>🎫 報名前，先上一堂體驗課</h3>
       <ul class="rlist tight" style="margin-top:0">
         <li><span class="ri">🗣️</span><div>報名正式課程前，需要<strong>先上過一堂一對一體驗課</strong>，確認程度和上課方式都適合你</div></li>
-        <li><span class="ri">📄</span><div>開課後如果因為程度關係自己申請退課，會依照<a href="#" onclick="goTo(33);return false" style="color:var(--p600);font-weight:700">退費規定</a>，按上課比例辦理</div></li>
+        <li><span class="ri">📄</span><div>開課後如果因為程度關係自己申請退課，會依照<a href="#" onclick="goTo(35);return false" style="color:var(--p600);font-weight:700">退費規定</a>辦理</div></li>
       </ul>
       <div class="note" style="margin-top:10px">📞 LINE 客服：<a href="https://lin.ee/ciPkSvH" target="_blank" style="color:var(--a500);font-weight:700">lin.ee/ciPkSvH</a>（@918ayfrj）</div>
     </div>
@@ -361,7 +378,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
 <div class="si">
   <div class="lbl">開始上課前</div>
   <div class="h2">📦 課程內容</div>
-  <div class="sub" style="margin-top:4px">每週可預約 <span class="hl">一堂 50 分鐘</span>的一對一線上口說課，加強並保持日文口說能力</div>
+  <div class="sub" style="margin-top:4px">每週最多預約 <span class="hl">1 堂 50 分鐘</span>的一對一線上口說課，加強並保持日文口說能力</div>
   <div class="cards c2" style="margin-top:14px">
     <div class="ic"><div class="ic-icon">🎬</div><div class="ic-title">課前預習影片</div><div class="ic-body">每週一則主題預習影片，幫你掌握當週練習重點</div></div>
     <div class="ic"><div class="ic-icon">🗣️</div><div class="ic-title">口說課堂</div><div class="ic-body">和母語老師一對一進行全日文主題對話，每堂 50 分鐘</div></div>
@@ -441,7 +458,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
     <li class="ck" onclick="this.classList.toggle('done')"><div class="ckbox">✓</div><div class="cklbl">完成 Zoom 喇叭 & 麥克風測試</div></li>
     <li class="ck" onclick="this.classList.toggle('done')"><div class="ckbox">✓</div><div class="cklbl">準備好視訊鏡頭（建議開鏡頭上課）</div></li>
     <li class="ck" onclick="this.classList.toggle('done')"><div class="ckbox">✓</div><div class="cklbl">確認預約頁面的時間是你所在地的時間</div></li>
-    <li class="ck" onclick="this.classList.toggle('done')"><div class="ckbox">✓</div><div class="cklbl">完成本週口說課預約 <a href="#" onclick="event.stopPropagation();goTo(24);return false" style="font-size:13px;color:var(--p600);text-decoration:none">→ 怎麼預約</a></div></li>
+    <li class="ck" onclick="this.classList.toggle('done')"><div class="ckbox">✓</div><div class="cklbl">完成本週口說課預約 <a href="#" onclick="event.stopPropagation();goTo(25);return false" style="font-size:13px;color:var(--p600);text-decoration:none">→ 怎麼預約</a></div></li>
     <li class="ck" onclick="this.classList.toggle('done')"><div class="ckbox">✓</div><div class="cklbl">看過本週預告與預習影片（建議）</div></li>
   </ul>
 </div></div></section>
@@ -1192,27 +1209,55 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
 
 <!-- GOKAN-CAL:END -->
 
-<!-- 24 ▪ 預約與取消 Section -->
-<section class="slide sec-hdr" data-title="預約與取消" data-tag="預約" data-icon="🗓️">
+<!-- 24 ▪ 點數與預約 Section -->
+<section class="slide sec-hdr" data-title="點數與預約" data-tag="預約" data-icon="🗓️">
 <div class="card th-teal">
 <div class="si">
-  <div class="sec-tag">預約與取消</div>
-  <div class="h1" style="font-size:clamp(28px,4.5vw,52px)">預約與取消</div>
-  <div class="sub">怎麼約 · 什麼時候還能改 · 沒來會怎樣</div>
+  <div class="sec-tag">點數與預約</div>
+  <div class="h1" style="font-size:clamp(28px,4.5vw,52px)">點數與預約</div>
+  <div class="sub">點數怎麼用 · 怎麼約 · 什麼時候能取消 · 保留學籍</div>
   <div class="sec-num">03</div>
+</div></div></section>
+
+<!-- 25 ▪ 點數制 -->
+<section class="slide" data-title="點數制怎麼運作" data-tag="點數" data-icon="🎟️">
+<div class="card th-white">
+<div class="si">
+  <div class="lbl">點數與預約</div>
+  <div class="h2">🎟️ 點數制怎麼運作？</div>
+  <div class="sub" style="margin-top:4px">2027/1/4 開始改成點數制，<span class="hl">1 點＝1 堂課</span></div>
+  <div class="twocol" style="margin-top:14px;grid-template-columns:1fr 1fr">
+    <div class="col">
+      <ul class="rlist tight" style="margin-top:0">
+        <li><span class="ri">🗓️</span><div><strong>每週最多預約 1 堂</strong>（週一到週日算一週），不用每週固定時間上課</div></li>
+        <li><span class="ri">⏳</span><div>點數要在<strong>使用期間內</strong>用完，到期沒用完的點數不退費</div></li>
+        <li><span class="ri">🏖️</span><div>泥日公告的停課週不算在使用期間內，到期日會往後延</div></li>
+        <li><span class="ri">🎁</span><div>扣點順序：方案的點數 → 單堂加購 → 贈送的點數</div></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>方案與使用期間</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--p100);border-bottom:none;border-radius:10px;overflow:hidden">
+        <div style="padding:9px 12px;font-size:16px;color:var(--text);border-bottom:1px solid var(--p100);font-weight:700;background:var(--p50);color:var(--p600)">期間內最多可上</div><div style="padding:9px 12px;font-size:16px;color:var(--text);border-bottom:1px solid var(--p100);font-weight:700;background:var(--p50);color:var(--p600)">使用期間</div><div style="padding:9px 12px;font-size:16px;color:var(--text);border-bottom:1px solid var(--p100)">12 堂</div><div style="padding:9px 12px;font-size:16px;color:var(--text);border-bottom:1px solid var(--p100)">14 週</div><div style="padding:9px 12px;font-size:16px;color:var(--text);border-bottom:1px solid var(--p100)">24 堂</div><div style="padding:9px 12px;font-size:16px;color:var(--text);border-bottom:1px solid var(--p100)">28 週</div><div style="padding:9px 12px;font-size:16px;color:var(--text);border-bottom:1px solid var(--p100)">48 堂</div><div style="padding:9px 12px;font-size:16px;color:var(--text);border-bottom:1px solid var(--p100)">56 週</div>
+      </div>
+      <div class="note" style="margin-top:8px">從原方案轉換的同學，點數和到期日以<strong>方案轉換同意書</strong>上的轉換結果為準</div>
+      <div class="note" style="margin-top:8px">沒有轉換、維持原方案的同學，請看<a href="#" onclick="goTo(36);return false" style="color:var(--p600);font-weight:700">原方案規則</a></div>
+    </div>
+  </div>
 </div></div></section>
 
 <!-- 25 ▪ 如何預約 -->
 <section class="slide" data-title="如何預約課程" data-tag="預約" data-icon="🗓️">
 <div class="card th-white">
 <div class="si">
-  <div class="lbl">預約與取消</div>
+  <div class="lbl">點數與預約</div>
   <div class="h2">🗓️ 如何預約課程？</div>
   <div class="twocol" style="margin-top:12px">
     <div class="col">
       <ul class="rlist tight" style="margin-top:0">
         <li><span class="ri">📅</span><div><span class="hl">每月 20 號</span> 公告下個月的班表，並開放預約<strong>下一個月</strong>整個月的口說課<br><span style="font-size:14px">例：1/20 開放 2 月的課｜完整日期請看<a href="#" onclick="goTo(10);return false" style="color:var(--p600);font-weight:700">行事曆</a></span></div></li>
         <li><span class="ri">⏰</span><div>最晚要在<span class="hl">課程開始前 1 小時</span>完成預約<br><span style="font-size:14px">例：想約週六 19:00 的課，最晚週六 18:00 前預約</span></div></li>
+        <li><span class="ri">👩‍🏫</span><div>時段以開放當下的空位為準，<strong>不保證特定老師或時段</strong></div></li>
       </ul>
       <h3 style="margin-top:12px">操作步驟</h3>
       <div class="nsteps" style="margin-top:0">
@@ -1236,48 +1281,76 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
 <section class="slide" data-title="取消或更改預約" data-tag="預約" data-icon="↩️">
 <div class="card th-white">
 <div class="si">
-  <div class="lbl">預約與取消</div>
+  <div class="lbl">點數與預約</div>
   <div class="h2">↩️ 取消或更改預約</div>
   <div class="sub" style="margin-top:4px">取消、更改都要在<span class="hl">已預約課程開始前 1 小時以前</span>自己完成</div>
   <div class="cards c2" style="margin-top:14px;flex:0">
-    <div class="ic"><div class="ic-icon">✅</div><div class="ic-title">課程開始 1 小時以前</div><div class="ic-body">可以自己取消、更改，或重新預約其他時間</div></div>
-    <div class="ic" style="background:#FEF0F0;border-color:#F5C5C5"><div class="ic-icon">🚫</div><div class="ic-title" style="color:#C53030">課程開始前 1 小時內</div><div class="ic-body">無法自己取消或更改課程</div></div>
+    <div class="ic"><div class="ic-icon">✅</div><div class="ic-title">課程開始 1 小時以前</div><div class="ic-body">可以自己取消，<strong>點數會退回</strong>；同一週還有空位的話，可以再約其他時間</div></div>
+    <div class="ic" style="background:#FEF0F0;border-color:#F5C5C5"><div class="ic-icon">🚫</div><div class="ic-title" style="color:#C53030">課程開始前 1 小時內</div><div class="ic-body">不能取消或更改，<strong>會扣 1 點</strong></div></div>
   </div>
   <div style="margin-top:22px">
     <div style="font-size:16px;color:var(--text-muted);margin-bottom:10px">例：已預約 <strong style="color:var(--text)">15:00</strong> 的課</div>
     <div style="display:flex;align-items:stretch;gap:0;max-width:720px">
-      <div style="flex:1;border-top:4px solid var(--p400);padding-top:8px;font-size:15px;color:var(--text-muted)"><strong style="color:var(--text)">14:00 以前</strong><br>可以自己更改預約</div>
-      <div style="flex:1;border-top:4px solid #F5756E;padding-top:8px;font-size:15px;color:#C53030"><strong>14:00 – 15:00</strong><br>無法自己取消或更改</div>
+      <div style="flex:1;border-top:4px solid var(--p400);padding-top:8px;font-size:15px;color:var(--text-muted)"><strong style="color:var(--text)">14:00 以前</strong><br>可以取消，點數退回</div>
+      <div style="flex:1;border-top:4px solid #F5756E;padding-top:8px;font-size:15px;color:#C53030"><strong>14:00 – 15:00</strong><br>不能取消，扣 1 點</div>
       <div style="flex:0 0 auto;padding:8px 0 0 12px;font-size:15px;font-weight:700;color:var(--text)">15:00<br><span style="font-weight:400;color:var(--text-muted)">課程開始</span></div>
     </div>
   </div>
 </div></div></section>
 
-<!-- 27 ▪ 缺席 & 當週沒空 -->
-<section class="slide" data-title="缺席與當週沒空" data-tag="預約" data-icon="⏱️">
+<!-- 28 ▪ 缺席 & 扣點 -->
+<section class="slide" data-title="缺席、遲到與扣點" data-tag="預約" data-icon="⏱️">
 <div class="card th-white">
 <div class="si">
-  <div class="lbl">預約與取消</div>
-  <div class="h2">⏱️ 遲到太久、或這週沒空怎麼辦？</div>
+  <div class="lbl">點數與預約</div>
+  <div class="h2">⏱️ 什麼情況會扣點？</div>
   <div class="twocol" style="margin-top:14px;grid-template-columns:1fr 1fr">
     <div class="col">
-      <h3>⏱️ 缺席</h3>
+      <h3>➖ 會扣 1 點</h3>
       <ul class="rlist tight" style="margin-top:0">
-        <li><span class="ri">🚪</span><div>課程開始<span class="hl">超過 15 分鐘</span>仍未上線，視為缺席，當次教學提前結束</div></li>
-        <li><span class="ri">➖</span><div>有預約但沒出席（含超過 15 分鐘未上線），<span class="hl">一樣會扣一堂</span></div></li>
-        <li><span class="ri">🔒</span><div>缺席後，<strong>無法再預約同一週</strong>的課程</div></li>
-        <li><span class="ri">🎥</span><div>可以私訊 LINE 客服，請小編提供補課影片</div></li>
+        <li><span class="ri">🚪</span><div>開課<span class="hl">超過 15 分鐘</span>還沒進教室，視為缺席，課程結束</div></li>
+        <li><span class="ri">⏱️</span><div>遲到 15 分鐘內，照常上課</div></li>
+        <li><span class="ri">📶</span><div>自己的設備或網路問題，沒辦法上課</div></li>
+        <li><span class="ri">🔒</span><div>缺席的那一週，<strong>不能再預約同一週</strong>的課（用單堂加購點數約的課除外）</div></li>
       </ul>
-      <div class="note" style="margin-top:8px">例：已預約 15:00 的課，15:15 前沒有進教室 → 教學結束</div>
+      <div class="note" style="margin-top:8px">例：已預約 15:00 的課，15:15 前沒有進教室 → 扣 1 點</div>
+      <div class="note" style="margin-top:8px">🎥 點數制不提供沒出席課程的補課影片</div>
     </div>
     <div class="col">
-      <h3>🗓️ 這週都不方便上課</h3>
+      <h3>🙆 不會扣點</h3>
       <ul class="rlist tight" style="margin-top:0">
-        <li><span class="ri">🙆</span><div>這週<strong>不用預約</strong>課程即可，沒預約就<strong>不會扣堂</strong></div></li>
-        <li><span class="ri">↩️</span><div>已經約了？在<strong>課程開始 1 小時以前</strong>自己取消，就不會扣堂</div></li>
-        <li><span class="ri">💬</span><div>可以私訊 LINE 客服說明原因，請小編提供補課影片</div></li>
+        <li><span class="ri">🗓️</span><div>這週不方便上課：<strong>不用預約就好</strong>，不會扣點</div></li>
+        <li><span class="ri">↩️</span><div>已經約了：在<strong>課程開始 1 小時以前</strong>自己取消，點數退回</div></li>
+        <li><span class="ri">🏫</span><div>泥日停課、老師請假或遲到超過 15 分鐘、泥日的系統出問題：點數退回，使用期間不延長</div></li>
       </ul>
-      <div class="note" style="margin-top:8px">🎥 補課影片＝經其他同學同意授權的上課錄影檔</div>
+      <div class="note" style="margin-top:8px">對扣點有疑問，請在課後 3 天內附上截圖或說明，寄到 service@nii.school</div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- 29 ▪ 保留學籍 & 單堂加購 -->
+<section class="slide" data-title="保留學籍 & 單堂加購" data-tag="點數" data-icon="⏸️">
+<div class="card th-white">
+<div class="si">
+  <div class="lbl">點數與預約</div>
+  <div class="h2">⏸️ 保留學籍 & 單堂加購</div>
+  <div class="twocol" style="margin-top:14px;grid-template-columns:1fr 1fr">
+    <div class="col">
+      <h3>⏸️ 有一段時間不能上課：保留學籍</h3>
+      <ul class="rlist tight" style="margin-top:0">
+        <li><span class="ri">🔢</span><div>每個方案最多 <span class="hl">2 次，每次 4 週</span>，可以連續申請</div></li>
+        <li><span class="ri">⏳</span><div>保留期間暫停計算使用期間，也不能預約課程</div></li>
+        <li><span class="ri">📲</span><div>用 LINE 客服申請，最晚在開始保留的<strong>前一週週日 23:59 前</strong></div></li>
+      </ul>
+      <div class="note" style="margin-top:8px">例：想從 3/8（一）開始保留 → 最晚 3/7（日）23:59 前申請</div>
+    </div>
+    <div class="col">
+      <h3>➕ 想多上幾堂：單堂加購</h3>
+      <ul class="rlist tight" style="margin-top:0">
+        <li><span class="ri">💰</span><div>每點 <span class="hl">600 元</span>，在籍同學都可以買</div></li>
+        <li><span class="ri">🗓️</span><div>用加購點數預約的課，<strong>不算在每週 1 堂的上限</strong>裡</div></li>
+        <li><span class="ri">⏳</span><div>要在方案的使用期間內預約；到期沒用完，退還 8 成（每點 480 元）</div></li>
+      </ul>
     </div>
   </div>
 </div></div></section>
@@ -1382,14 +1455,58 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
   <div class="sec-num" style="color:var(--n800)">05</div>
 </div></div></section>
 
-<!-- 34 ▪ 退費 -->
-<section class="slide" data-title="退費規定" data-tag="重要規定" data-icon="💰">
+<!-- 36 ▪ 退費（點數制） -->
+<section class="slide" data-title="退費規定（點數制）" data-tag="重要規定" data-icon="💰">
 <div class="card th-white">
 <div class="si">
   <div class="lbl">重要規定</div>
-  <div class="h2">💰 退費規定</div>
-  <div style="margin-top:6px;font-size:16px;color:var(--text-muted)">以購買的方案堂數（12 堂、24 堂、48 堂）計算上課比例｜開課日＝購課後當期的第一週</div>
+  <div class="h2">💰 退費規定（點數制）</div>
+  <div style="margin-top:6px;font-size:16px;color:var(--text-muted)">每點均價＝實付金額 ÷ 方案點數；贈送的點數不計入退費</div>
   <div class="refund-row" style="grid-template-columns:repeat(4,1fr)">
+    <div class="rb rb-g">
+      <div class="rb-tag">全額退費</div>
+      <div class="rb-period">使用期間內，還沒扣過點</div>
+      <div class="rb-amount">100%</div>
+    </div>
+    <div class="rb rb-g">
+      <div class="rb-tag">不收違約金</div>
+      <div class="rb-period">第一次扣點後 7 天內</div>
+      <div class="rb-amount">退剩餘金額</div>
+      <div class="rb-note">扣掉已用點數的費用</div>
+    </div>
+    <div class="rb rb-y">
+      <div class="rb-tag">扣 20% 違約金</div>
+      <div class="rb-period">第一次扣點超過 7 天</div>
+      <div class="rb-amount">剩餘金額 8 成</div>
+      <div class="rb-note">扣掉已用點數的費用，再扣 20%</div>
+    </div>
+    <div class="rb rb-r">
+      <div class="rb-tag">不受理</div>
+      <div class="rb-period">使用期間結束後</div>
+      <div class="rb-amount">0%</div>
+      <div class="rb-note">單堂加購沒用完的，退 8 成</div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:12px">
+    <div class="callout-row"><span><strong>例：</strong>付 12,000 元買 12 點（每點 1,000 元），用了 4 點、超過 7 天後申請：12,000 − 4,000＝8,000，再扣 20%，退 6,400 元。</span></div>
+    <div class="callout-row"><span>因泥日的原因終止，不扣 20%。從原方案轉換的同學，照<strong>方案轉換同意書</strong>第七條計算。</span></div>
+  </div>
+</div></div></section>
+
+<!-- 37 ▪ 原方案規則 -->
+<section class="slide" data-title="維持原方案的同學" data-tag="重要規定" data-icon="📄">
+<div class="card th-white">
+<div class="si">
+  <div class="lbl">重要規定</div>
+  <div class="h2">📄 維持原方案的同學，請看這頁</div>
+  <div style="margin-top:6px;font-size:16px;color:var(--text-muted)">沒有轉換成點數制的同學，照原本的規則上到原到期日。選課日、預約和取消時間跟點數制相同</div>
+  <ul class="rlist tight" style="margin-top:12px">
+        <li><span class="ri">➖</span><div>有預約但沒出席（含超過 15 分鐘未上線）會扣一堂，也不能再預約同一週的課</div></li>
+        <li><span class="ri">🎥</span><div>沒辦法上課時，可以私訊 LINE 客服，請小編提供補課影片（經其他同學同意授權的上課錄影檔）</div></li>
+  </ul>
+  <h3 style="margin-top:12px">原方案退費</h3>
+  <div style="font-size:14px;color:var(--text-muted)">以購買的方案堂數（12 堂、24 堂、48 堂）計算上課比例｜開課日＝購課後當期的第一週</div>
+  <div class="refund-row" style="grid-template-columns:repeat(4,1fr);margin-top:8px">
     <div class="rb rb-g">
       <div class="rb-tag">全額退費</div>
       <div class="rb-period">未開課前申請</div>
@@ -1409,12 +1526,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
       <div class="rb-tag">不受理</div>
       <div class="rb-period">已超過課程 1/2</div>
       <div class="rb-amount">0%</div>
-      <div class="rb-note">恕無法退費</div>
     </div>
   </div>
-  <div class="callout" style="margin-top:12px">
-    <div class="callout-row"><span>海外學員如需退款，將扣除匯款手續費後再進行退款，敬請見諒。</span></div>
-  </div>
+  <div class="note" style="margin-top:10px">海外學員如需退款，將扣除匯款手續費後再進行退款</div>
 </div></div></section>
 
 <!-- 35 ▪ 完課證書 -->
@@ -1445,7 +1559,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
   <div style="margin:auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:1">
     <div style="font-size:52px" class="spin-slow">🌸</div>
     <div class="cover-title" style="font-size:clamp(30px,5.5vw,56px)">練習愉快！</div>
-    <div class="cover-sub" style="max-width:480px;line-height:1.8;font-size:clamp(16px,1.6vw,20px)">有任何問題都歡迎聯繫 LINE 客服<br>每週一堂，一起把日文說出口 🎌</div>
+    <div class="cover-sub" style="max-width:480px;line-height:1.8;font-size:clamp(16px,1.6vw,20px)">有任何問題都歡迎聯繫 LINE 客服<br>一起把日文說出口 🎌</div>
     <div style="display:flex;gap:12px;margin-top:16px">
       <a href="https://nii.school" target="_blank" style="background:rgba(255,255,255,.8);color:var(--p600);text-decoration:none;padding:10px 24px;border-radius:100px;font-size:16px;font-weight:700;border:1px solid var(--p100)">nii.school</a>
       <a href="https://line.me/R/ti/p/@918ayfrj" target="_blank" style="background:var(--a300);color:var(--n800);padding:10px 24px;border-radius:100px;font-size:16px;font-weight:700;text-decoration:none">LINE：@918ayfrj</a>
@@ -1463,7 +1577,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Pin
     <button class="cbtn" id="btn-prev" onclick="navigate(-1)" title="上一頁 ←" disabled>
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="ccount" id="slide-count">1 / 36</div>
+    <div class="ccount" id="slide-count">1 / 39</div>
     <button class="cbtn" id="btn-next" onclick="navigate(1)" title="下一頁 →">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
