@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學生手冊 2027｜一對一！語感練功坊｜泥日教育</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--p50:#E8F9F8;--p100:#C1EEE9;--p400:#4BBFB8;--p600:#1A7872;--p700:#125C57;--a50:#FFF5DC;--a100:#FFD98A;--a700:#7A4E00;--text:#1E3A3C;--mid:#3D6B6C;--line:#D5E6E5;--bg:#F5FAFA;--red:#B42318}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0}
+a{color:var(--p600);font-weight:600;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--p400);outline-offset:2px}
+[hidden]{display:none!important}
+/* 頁首 */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top>div{max-width:880px;margin:auto;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:34px;width:auto;display:block}
+.top nav{display:flex;gap:4px}
+.top nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-size:16px;white-space:nowrap}
+main{max-width:880px;margin:auto;padding:28px 20px 64px}
+/* 首頁 */
+.home h1{font-size:clamp(27px,6vw,38px);line-height:1.3;font-weight:800}
+.kicker{color:var(--mid);font-size:16px;margin-bottom:4px}
+.search{margin-top:18px}
+.search input{width:100%;height:56px;padding:0 18px;border:2px solid var(--p600);border-radius:12px;background:#fff;font-size:17px}
+.search input::placeholder{color:#56797A}
+.results{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.none{padding:16px 18px}
+.next{margin-top:18px;padding:14px 18px;background:var(--a50);border:1px solid var(--a100);border-radius:12px}
+.next b{white-space:nowrap}
+.topics{display:grid;gap:14px;margin-top:24px}
+.topic{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 0 6px}
+.topic h2{font-size:20px;line-height:1.4;padding:0 18px 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:10px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:500;line-height:1.5}
+.row::after{content:"";flex:none;width:8px;height:8px;border:solid var(--p600);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.row:hover{background:var(--p50)}
+.results .row:first-child{border-top:0}
+@media(min-width:720px){.topics{grid-template-columns:1fr 1fr;align-items:start}}
+/* 答案頁 */
+article{max-width:700px;margin:auto}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+article{scroll-margin-top:200px}
+article h1:focus-visible{outline:none}
+article h1{font-size:clamp(25px,5.6vw,32px);line-height:1.35;font-weight:800;margin:2px 0 14px}
+article h2{font-size:20px;line-height:1.45;margin:32px 0 10px}
+article p+p{margin-top:10px}
+.ans{background:var(--p50);border:1px solid var(--p100);border-radius:12px;padding:16px 18px;font-size:18px}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:29px;height:29px;border-radius:50%;background:var(--p600);color:#fff;font-weight:700;font-size:15px;line-height:29px;text-align:center}
+.dots{padding-left:22px}.dots li{margin-bottom:8px}
+.warn{margin-top:18px;background:var(--a50);border:1px solid var(--a100);border-radius:12px;padding:14px 18px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);margin-top:4px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-top:1px solid var(--line)}
+thead th{background:var(--p50);border-top:0;font-size:15px}
+tbody th{font-weight:500}
+td.k{font-weight:700;white-space:nowrap}
+video,.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:10px;background:var(--p600);color:#fff;text-decoration:none;font-weight:700;border:2px solid var(--p600);cursor:pointer}
+.btn:hover{background:var(--p700)}
+.btn.sec{background:#fff;color:var(--p600)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* 方案切換 */
+.plan{margin:0 0 16px;padding:0;border:0}
+.plan legend{padding:0;font-size:16px;color:var(--mid);margin-bottom:6px}
+.plan div{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--p600);border-radius:10px;overflow:hidden;background:#fff}
+.plan button{min-height:46px;border:0;background:#fff;font-weight:700;color:var(--p600);cursor:pointer;padding:6px}
+.plan button[aria-pressed=true]{background:var(--p600);color:#fff}
+.plan small{display:block;font-size:15px;line-height:1.6;color:var(--mid);margin-top:6px}
+body[data-plan=point] .old,body[data-plan=old] .point{display:none!important}
+/* 頁尾 */
+.end{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.end h2{margin-top:0}
+.rel{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.rel .row:first-child{border-top:0}
+.help{margin-top:22px;color:var(--mid);font-size:16px}
+/* 月曆 */
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin:6px 0 8px}
+.cal-h strong{font-size:20px}
+.cal-h button{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:22px;cursor:pointer}
+.cal-h button:disabled{opacity:.35;cursor:default}
+.cal{table-layout:fixed}
+.cal th,.cal td{padding:5px 2px;text-align:center;font-size:15px;line-height:1.35}
+.cal td{height:60px}
+.cal td span{display:block;font-size:12px;font-weight:700}
+.cal .off{background:#FDECEA;color:var(--red)}
+.cal .open{background:var(--a100);color:var(--a700)}
+.cal .vid{background:var(--p50);color:var(--p700)}
+/* 清單 */
+.check{list-style:none;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.check li+li{border-top:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;cursor:pointer}
+.check input{width:22px;height:22px;margin:4px 0 0;flex:none;accent-color:var(--p600)}
+.check a{display:inline-block;padding:0 16px 12px 50px}
+.qr{display:none}
+@media(min-width:720px){.qr{display:block;width:170px;height:170px;object-fit:contain;margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 20px;border-radius:10px;z-index:9}
+</style>
+</head>
+<body data-plan="point">
+<header class="top"><div>
+  <a href="#" aria-label="回手冊首頁"><img src="assets/logo-color.png" alt="泥日教育 Nii School"></a>
+  <nav aria-label="常用連結"><a href="#">手冊首頁</a><a href="https://nii.school/learning/reservations">去預約課程</a></nav>
+</div></header>
+<main>
+
+<section class="home" id="home">
+  <p class="kicker">一對一！語感練功坊　學生手冊 2027</p>
+  <h1>你想查什麼？</h1>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋手冊" placeholder="輸入問題，例如：請假、錄影、退費">
+  </form>
+  <div class="results" id="results" aria-live="polite" hidden></div>
+  <div id="browse">
+    <p class="next" id="next"></p>
+    <div class="topics" id="topics"></div>
+  </div>
+</section>
+
+<!-- ══ 約課 ══ -->
+<article id="book" data-g="約課" data-q="怎麼預約課程？" data-k="選課 訂課 搶課 約課 預約不到 沒有時段 額滿 時差 時區 當地時間 指定老師 選老師 換老師 一週幾堂" data-r="dates,cancel,enter">
+  <p class="ans">登入 nii.school，到「學習中心」的「預約課程」選時段。<strong>每週最多 1 堂，最晚課前 1 小時預約。</strong></p>
+  <div class="btns"><a class="btn" href="https://nii.school/learning/reservations">去預約課程</a></div>
+  <h2>步驟</h2>
+  <ol class="steps">
+    <li>登入 <a href="https://nii.school/login">nii.school</a>，點右上角「學習中心」</li>
+    <li>左側選單點「預約課程」，只勾「語感練功坊」</li>
+    <li>在下方週曆點想上的時段，確認資訊後點「預約」</li>
+    <li>看到「預約成功」就完成了</li>
+  </ol>
+  <video controls muted playsinline preload="metadata" src="assets/registration-gokan.mp4" aria-label="預約課程操作示範影片"></video>
+  <h2>預約前要知道</h2>
+  <ul class="dots">
+    <li>例：想上週六 19:00 的課，最晚週六 18:00 前預約。</li>
+    <li>一週從週一算到週日。</li>
+    <li>以開放當下的空位為準，不保證特定老師或時段。</li>
+    <li>網頁顯示的是<strong>你所在地的時間</strong>，不一定是臺灣時間。</li>
+  </ul>
+</article>
+
+<article id="dates" data-g="約課" data-q="什麼時候開放下個月的課？" data-k="選課日 開放日 班表 行事曆 日曆 月曆 休假 放假 停課 過年 春節 清明 跨年 20號 幾號" data-r="book,preview">
+  <p class="ans"><strong>每月 20 號</strong>公告下個月的班表並開放預約，可以一次約好整個月的課。</p>
+  <p class="next" id="next2"></p>
+  <h2>行事曆</h2>
+  <div class="cal-h"><button type="button" id="cp" aria-label="上個月">‹</button><strong id="ct" aria-live="polite"></strong><button type="button" id="cn" aria-label="下個月">›</button></div>
+  <table class="cal"><thead><tr><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>日</th></tr></thead><tbody id="cb"></tbody></table>
+  <p class="help">「選課」是開放下個月預約的日子；「影片」是 10:00 公開下週預習影片的日子。</p>
+  <h2>2027 年休假（不上課）</h2>
+  <table><tbody id="hol"></tbody></table>
+</article>
+
+<article id="tutor" data-g="約課" data-q="一對一解題時間怎麼用？" data-k="解題 學長姐 問問題 文法問題 免費 20分鐘 作業" data-r="book,contact">
+  <p class="ans">在籍同學可以<strong>免費</strong>預約學長姐解題時間，一對一，每次 20 分鐘。</p>
+  <h2>步驟</h2>
+  <ol class="steps">
+    <li>登入 nii.school，到「學習中心」的「<a href="https://nii.school/learning/reservations">預約課程</a>」</li>
+    <li>選「學長姐解題時間（正式學生專屬）」</li>
+    <li>點想要的時段，再點「預約」</li>
+  </ol>
+</article>
+
+<!-- ══ 臨時不能上 ══ -->
+<article id="cancel" data-g="臨時不能上課" data-q="怎麼請假、取消或改時間？" data-k="請假 請病假 生病 改期 換時間 更改 調課 補課 臨時有事 今天不能上課" data-r="absent,pause,book" data-plan-switch>
+  <p class="ans"><strong>課前 1 小時以前</strong>自己取消就好，不用請假，<span class="point">點數會退回</span><span class="old">不會扣堂</span>。</p>
+  <h2>步驟</h2>
+  <ol class="steps">
+    <li>登入 nii.school，到「學習中心」的「<a href="https://nii.school/learning/reservations">預約課程</a>」</li>
+    <li>切到「已預約」，找到這堂課並取消</li>
+    <li>想改時間：取消後重新預約同一週的其他空位</li>
+  </ol>
+  <h2>例：預約了 15:00 的課</h2>
+  <table><tbody>
+    <tr><th scope="row">14:00 以前（含 14:00）</th><td class="k">可以取消</td></tr>
+    <tr><th scope="row">14:00 之後</th><td class="k">不能取消，<span class="point">扣 1 點</span><span class="old">扣 1 堂</span></td></tr>
+  </tbody></table>
+  <p class="warn">課前 1 小時內，客服也沒辦法幫忙取消或改時間。</p>
+  <h2>這週都沒空？</h2>
+  <p>不要預約就好，<span class="point">不會扣點</span><span class="old">不會扣堂</span>，也不用通知我們。</p>
+</article>
+
+<article id="absent" data-g="臨時不能上課" data-q="遲到或沒出席會怎樣？" data-k="遲到 缺席 缺課 忘記上課 睡過頭 no show 15分鐘 扣點 扣堂 網路斷線 斷線 當機 老師沒來 老師遲到 老師請假 點數退回 扣錯" data-r="cancel,makeup,enter" data-plan-switch>
+  <p class="ans">開課 <strong>15 分鐘內</strong>進教室，照常上課。超過 15 分鐘算缺席，課程結束，<span class="point">扣 1 點</span><span class="old">扣 1 堂</span>。</p>
+  <p style="margin-top:14px">例：15:00 的課，最晚 15:15 前要進教室。</p>
+  <div class="point">
+    <h2>哪些情況會扣點？</h2>
+    <table><thead><tr><th>情況</th><th>結果</th></tr></thead><tbody>
+      <tr><th scope="row">課前 1 小時內才想取消</th><td class="k">扣 1 點</td></tr>
+      <tr><th scope="row">缺席</th><td class="k">扣 1 點</td></tr>
+      <tr><th scope="row">自己的設備或網路問題，沒辦法上課</th><td class="k">扣 1 點</td></tr>
+      <tr><th scope="row">老師請假、缺席，或遲到超過 15 分鐘</th><td class="k">退回點數</td></tr>
+      <tr><th scope="row">泥日停課或系統問題</th><td class="k">退回點數</td></tr>
+    </tbody></table>
+    <p class="help">退回點數時，使用期間不會延長。</p>
+    <h2>覺得點數扣錯了？</h2>
+    <p>課後 3 天內，附上截圖或說明寄到 <a href="mailto:service@nii.school">service@nii.school</a>。</p>
+  </div>
+  <h2>缺席後，同一週還能再約嗎？</h2>
+  <p>不行，要等下一週。<span class="point">用單堂加購的點數預約，則不受這個限制。</span></p>
+</article>
+
+<article id="makeup" data-g="臨時不能上課" data-q="沒上到的課有補課影片嗎？" data-k="補課 補看 回放 別人的錄影 缺席影片" data-r="recording,cancel" data-plan-switch>
+  <div class="point">
+    <p class="ans"><strong>沒有。</strong>點數制只提供你本人有出席的上課錄影。</p>
+    <p style="margin-top:14px">不能上課時，請在課前 1 小時以前取消。點數會退回，可以改約其他時間。</p>
+  </div>
+  <div class="old">
+    <p class="ans"><strong>有。</strong>請用 LINE 客服告訴我們哪一週沒上到課。</p>
+    <p style="margin-top:14px">補課影片是其他同學同意授權的上課錄影。</p>
+    <div class="btns"><a class="btn" href="https://lin.ee/ciPkSvH">用 LINE 索取補課影片</a></div>
+  </div>
+</article>
+
+<article id="pause" data-g="臨時不能上課" data-q="有一段時間不能上課怎麼辦？" data-k="保留學籍 暫停 休學 出國 旅行 出差 住院 懷孕 延期 延長 請長假" data-r="cancel,points" data-plan-switch>
+  <div class="point">
+    <p class="ans">可以申請<strong>保留學籍</strong>。每個方案最多 2 次，每次 4 週，可以連續申請。</p>
+    <h2>怎麼申請</h2>
+    <p>用 LINE 客服申請，最晚在開始保留的<strong>前一週週日 23:59 前</strong>。</p>
+    <p>例：想從 3/8（一）開始保留，最晚 3/7（日）23:59 前申請。</p>
+    <h2>保留期間</h2>
+    <ul class="dots"><li>使用期間暫停計算，到期日會往後延。</li><li>不能預約課程。</li></ul>
+  </div>
+  <div class="old">
+    <p class="ans">可以申請<strong>保留學籍</strong>。請用 LINE 客服告訴我們想從哪一週開始、暫停多久。</p>
+  </div>
+  <div class="btns"><a class="btn" href="https://lin.ee/ciPkSvH">用 LINE 申請</a></div>
+</article>
+
+<!-- ══ 上課 ══ -->
+<article id="enter" data-g="進教室" data-q="上課連結在哪裡？怎麼進教室？" data-k="上課連結 沒收到信 找不到連結 zoom 會議 進入會議 進不去 email 信箱 垃圾信" data-r="sound,absent">
+  <p class="ans"><strong>課前 10 分鐘</strong>，到「預約課程」的「已預約」，點「進入會議」。</p>
+  <div class="btns"><a class="btn" href="https://nii.school/learning/reservations">打開預約課程</a></div>
+  <h2>從官網進教室</h2>
+  <ol class="steps">
+    <li>登入 nii.school，到「學習中心」的「預約課程」</li>
+    <li>切到「已預約」，找到這堂課</li>
+    <li>課前 10 分鐘「進入會議」會亮起，點下去</li>
+  </ol>
+  <a href="assets/enter-classroom.png" aria-label="放大看操作畫面"><img class="shot" loading="lazy" src="assets/enter-classroom.png" width="2852" height="1314" alt="操作畫面：先切到「已預約」，再點課程右側的「進入會議」"></a>
+  <h2>從信件進教室</h2>
+  <p>課前 10 分鐘，系統也會把上課連結寄到你的註冊信箱。沒收到信時，用上面的方法一樣能進教室。</p>
+</article>
+
+<article id="sound" data-g="進教室" data-q="聽不到聲音？Zoom 怎麼設定？" data-k="zoom 麥克風 喇叭 耳機 鏡頭 視訊 沒聲音 音訊 設備 手機上課 平板 電腦 帳號" data-r="enter,start">
+  <p class="ans">進教室時，記得選「<strong>使用電腦音訊加入</strong>」，才聽得到聲音。</p>
+  <h2>上課前先測試</h2>
+  <ol class="steps">
+    <li>打開 Zoom，點右上角帳號頭像，再點「設定」</li>
+    <li>在「音訊」測試喇叭和麥克風。建議用有線耳機</li>
+    <li>在「視訊」確認鏡頭畫面順暢</li>
+  </ol>
+  <video controls muted playsinline preload="metadata" src="assets/zoom-setup.mp4" aria-label="Zoom 設定操作示範影片"></video>
+  <h2>常見問題</h2>
+  <ul class="dots">
+    <li><strong>要註冊 Zoom 帳號嗎？</strong>不用，點上課連結就能進教室。</li>
+    <li><strong>可以用手機或平板嗎？</strong>可以，請先裝好 Zoom。</li>
+    <li><strong>一定要開鏡頭嗎？</strong>強烈建議打開，老師才能看到你的反應。</li>
+  </ul>
+</article>
+
+<!-- ══ 影片 ══ -->
+<article id="preview" data-g="影片與複習" data-q="預習影片在哪裡看？" data-k="預告 本週預告 課前影片 預習 單字 例句 教材 講義 主題" data-r="recording,feedback">
+  <p class="ans"><strong>每週五 10:00</strong> 公開下一週的影片，在「學習中心」的語感練功坊課程裡看。</p>
+  <div class="btns"><a class="btn" href="https://nii.school/learning">打開學習中心</a></div>
+  <h2>每週有兩種影片</h2>
+  <ul class="dots">
+    <li><strong>本週預告</strong>：這週要聊什麼主題</li>
+    <li><strong>課前影片</strong>：主題相關的單字和例句</li>
+  </ul>
+</article>
+
+<article id="recording" data-g="影片與複習" data-q="上課錄影在哪裡下載？" data-k="錄影檔 錄製 錄影 回放 重看 複習 8天 過期 刪除 評量結果" data-r="feedback,makeup">
+  <p class="ans">在「預約課程」的「已結束」下載。<strong>請在上課後 8 天內下載，過期會自動刪除。</strong></p>
+  <div class="btns"><a class="btn" href="https://nii.school/learning/reservations">去下載錄影</a></div>
+  <h2>步驟</h2>
+  <ol class="steps">
+    <li>登入 nii.school，到「學習中心」的「預約課程」</li>
+    <li>切到「已結束」，找到那堂課</li>
+    <li>點右側「評量結果」，再點「錄製檔案連結」</li>
+  </ol>
+  <video controls muted playsinline preload="metadata" src="assets/playback-speaking.mp4" aria-label="下載上課錄影操作示範影片"></video>
+</article>
+
+<article id="feedback" data-g="影片與複習" data-q="老師評語和單字例句表在哪裡？" data-k="評語 回饋 問卷 單字表 例句表 課後" data-r="recording,preview">
+  <p class="ans">填完課後問卷，就能領<strong>下一週的單字例句表</strong>。</p>
+  <div class="btns"><a class="btn" href="https://www.surveycake.com/s/q4xNN">填寫課後問卷</a></div>
+  <h2>老師評語</h2>
+  <p>每堂課後，老師會寫給你學習補充和建議。評語會永久保存，可以隨時回來看。</p>
+</article>
+
+<!-- ══ 點數與退費 ══ -->
+<article id="points" data-g="點數、期限與退費" data-q="點數怎麼用？什麼時候到期？" data-k="點數 堂數 使用期間 效期 有效期限 到期日 過期 沒用完 剩幾堂 幾點 14週 28週 56週 轉換 同意書 贈送" data-r="extra,pause,refund" data-plan-switch>
+  <div class="point">
+    <p class="ans"><strong>1 點＝1 堂課</strong>，每週最多預約 1 堂。使用期間結束後，方案就結束，沒用完的點數不退費。</p>
+    <h2>方案與使用期間</h2>
+    <table><thead><tr><th>使用期間</th><th>期間內最多可預約</th></tr></thead><tbody>
+      <tr><td class="k">14 週</td><td>12 堂</td></tr>
+      <tr><td class="k">28 週</td><td>24 堂</td></tr>
+      <tr><td class="k">56 週</td><td>48 堂</td></tr>
+    </tbody></table>
+    <p class="help">泥日公告的停課週不算在內，到期日會往後延。</p>
+    <h2>從原方案轉換的同學</h2>
+    <p>點數和到期日，以你的〈方案轉換同意書〉上寫的為準。</p>
+    <h2>先扣哪一種點數？</h2>
+    <p>方案的點數 → 單堂加購的點數 → 贈送的點數。</p>
+  </div>
+  <div class="old">
+    <p class="ans">維持原方案的同學，照原本的規則上課到<strong>原到期日</strong>，剩餘堂數和上課方式都不變。</p>
+    <h2>想改成點數制？</h2>
+    <p>2027/1/27（三）23:59 前，打開 Email 裡你專屬的〈方案轉換同意書〉連結，選「同意轉換」。</p>
+  </div>
+</article>
+
+<article id="extra" data-g="點數、期限與退費" data-q="想多上幾堂，可以加購嗎？" data-k="單堂加購 加買 多上 600 續報 買點數" data-r="points,book">
+  <p class="ans">可以。在籍同學可以<strong>單堂加購，每點 600 元</strong>。</p>
+  <ul class="dots" style="margin-top:16px">
+    <li>不算在每週 1 堂的上限裡。</li>
+    <li>要在方案的使用期間內預約。</li>
+    <li>使用期間結束還沒用完，退 8 成（每點 480 元）。</li>
+  </ul>
+  <div class="btns"><a class="btn" href="https://lin.ee/ciPkSvH">用 LINE 詢問加購</a></div>
+</article>
+
+<article id="refund" data-g="點數、期限與退費" data-q="可以退費嗎？怎麼算？" data-k="退款 退錢 退課 取消方案 終止 違約金 手續費 20% 不想上了" data-r="pause,points" data-plan-switch>
+  <div class="point">
+    <p class="ans">可以，請在<strong>使用期間結束前</strong>申請。金額看你用了幾點、第一次扣點後過了幾天。</p>
+    <h2>退多少</h2>
+    <table><thead><tr><th>申請時間</th><th>退費</th></tr></thead><tbody>
+      <tr><th scope="row">還沒扣過點</th><td><strong>全額</strong></td></tr>
+      <tr><th scope="row">第一次扣點後 7 天內</th><td><strong>剩餘金額</strong></td></tr>
+      <tr><th scope="row">第一次扣點超過 7 天</th><td><strong>剩餘金額的 8 成</strong>（扣 20% 違約金）</td></tr>
+      <tr><th scope="row">使用期間結束後</th><td><strong>不退費</strong>（單堂加購除外）</td></tr>
+    </tbody></table>
+    <h2>剩餘金額怎麼算</h2>
+    <p>實付金額 −（已扣點數 × 每點均價）。每點均價是實付金額 ÷ 方案點數，不含贈送的點數。</p>
+    <p>例：付 12,000 元，共 12 點。用了 4 點，超過 7 天後申請：</p>
+    <p>12,000 − 4,000 ＝ 8,000，再扣 20%，<strong>退 6,400 元</strong>。</p>
+    <p class="warn">因泥日的原因終止，不扣 20%。<br>從原方案轉換的同學，照〈方案轉換同意書〉第七條計算。</p>
+  </div>
+  <div class="old">
+    <p class="ans">看上課進度，<strong>超過一半就不能退費</strong>。</p>
+    <h2>退多少</h2>
+    <table><thead><tr><th>申請時間</th><th>退費</th></tr></thead><tbody>
+      <tr><th scope="row">開課前</th><td class="k">100%</td></tr>
+      <tr><th scope="row">開課後，未達課程 1/3</th><td class="k">50%</td></tr>
+      <tr><th scope="row">開課後，未達課程 1/2</th><td class="k">30%</td></tr>
+      <tr><th scope="row">超過課程 1/2</th><td class="k">不退費</td></tr>
+    </tbody></table>
+    <p class="help">以方案堂數（12、24、48 堂）計算。開課日是購課後當期的第一週。海外同學退款時，會扣除匯款手續費。</p>
+  </div>
+  <div class="btns"><a class="btn sec" href="https://lin.ee/ciPkSvH">用 LINE 申請退費</a></div>
+</article>
+
+<!-- ══ 新同學 ══ -->
+<article id="start" data-g="新同學與其他" data-q="第一次上課前要準備什麼？" data-k="新生 第一堂 準備 開始 確認清單 流程 課程內容 N4 程度 體驗課 文法 適合" data-r="book,sound,contact">
+  <p class="ans">先完成下面 5 件事，就可以上課了。</p>
+  <h2>確認清單</h2>
+  <ul class="check">
+    <li><label><input type="checkbox">加入 LINE 客服，留言註冊姓名和信箱</label><a href="https://lin.ee/ciPkSvH">加入 LINE 客服</a></li>
+    <li><label><input type="checkbox">裝好 Zoom，測試喇叭、麥克風和鏡頭</label><a href="#sound">看設定方式</a></li>
+    <li><label><input type="checkbox">預約第一堂課</label><a href="#book">看預約步驟</a></li>
+    <li><label><input type="checkbox">看這週的預習影片</label><a href="#preview">看影片在哪裡</a></li>
+    <li><label><input type="checkbox">課前 10 分鐘進教室</label><a href="#enter">看怎麼進教室</a></li>
+  </ul>
+  <h2>這是什麼樣的課？</h2>
+  <ul class="dots">
+    <li>和日文母語老師一對一，每堂 50 分鐘。</li>
+    <li>全程用日文對話，比較不著重文法說明。</li>
+    <li>建議程度 N4 以上，熟悉動詞變化和て形。</li>
+    <li>報名正式課程前，要先上過一堂一對一體驗課。</li>
+  </ul>
+</article>
+
+<article id="certificate" data-g="新同學與其他" data-q="怎麼拿完課證書？" data-k="證書 證明 結業 完課 學習證明" data-r="contact">
+  <p class="ans">學期結束後兩週內，我們會把<strong>完課證書申請表</strong>寄到你的信箱，填完就能領取。</p>
+  <ul class="dots" style="margin-top:16px"><li>參與課程的同學都可以申請。</li><li>證書是電子版，申請截止後一週內寄出。</li></ul>
+</article>
+
+<article id="contact" data-g="新同學與其他" data-q="怎麼聯絡客服、加入學員社群？" data-k="客服 line 聯絡 電話 社群 群組 營業時間 上班時間 幾點回覆 週末" data-r="start" data-nohelp>
+  <p class="ans">LINE 客服：<strong>@918ayfrj</strong><br>週一到週五 09:00–21:00，週六日公休</p>
+  <div class="btns"><a class="btn" href="https://lin.ee/ciPkSvH">打開 LINE 客服</a></div>
+  <img class="qr" src="assets/qr-line.png" alt="LINE 客服 QR Code">
+  <p style="margin-top:16px">第一次加入時，請留言你在泥日註冊的姓名和信箱。</p>
+  <h2>學員社群</h2>
+  <p>有課程通知、補充教材、日文交流和線下聚會。不加入也沒關係，課程相關事項會另外通知你。</p>
+  <div class="btns"><a class="btn sec" href="https://line.me/ti/g2/DdxpBOxr1Ka4fAiWb-czfxDJFu-DHE2AW6eN7Q">加入學員社群</a></div>
+  <img class="qr" src="assets/qr-social.jpg" alt="學員社群 QR Code">
+</article>
+</main>
+
+<script>
+/* ── 年度設定：換年度只改這一區 ── */
+const YEAR = 2027, SELECT_DAY = 20;
+const HOLIDAYS = [
+  ['2026-12-28','2027-01-03','跨年'],
+  ['2027-02-04','2027-02-10','春節'],
+  ['2027-04-01','2027-04-07','清明'],
+  ['2027-12-27','2028-01-02','跨年'],
+];
+/* ─────────────────────────── */
+const $ = s => document.querySelector(s), WD = '日一二三四五六';
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const arts = [...document.querySelectorAll('article')];
+const byId = Object.fromEntries(arts.map(a => [a.id, a]));
+const row = a => `<a class="row" href="#${a.id}">${a.dataset.q}</a>`;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const store = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch {} } };
+
+/* 首頁主題 */
+const groups = [...new Set(arts.map(a => a.dataset.g))];
+$('#topics').innerHTML = groups.map(g => `<section class="topic"><h2>${g}</h2>${arts.filter(a => a.dataset.g === g).map(row).join('')}</section>`).join('');
+
+/* 每一題補上：返回、標題、方案切換、相關問題、複製連結 */
+arts.forEach(a => {
+  a.dataset.text = a.textContent;
+  a.insertAdjacentHTML('afterbegin', `<a class="back" href="#">← 回手冊首頁</a><h1 tabindex="-1">${a.dataset.q}</h1>` +
+    ('planSwitch' in a.dataset ? `<fieldset class="plan"><legend>你的方案</legend><div><button type="button" data-p="point">點數制</button><button type="button" data-p="old">維持原方案</button></div><small>點數制從 2027/1/4 開始。沒有同意轉換的同學，請選「維持原方案」。</small></fieldset>` : ''));
+  a.insertAdjacentHTML('beforeend', `<footer class="end"><h2>相關問題</h2><div class="rel">${a.dataset.r.split(',').map(i => row(byId[i])).join('')}</div>` +
+    ('nohelp' in a.dataset ? '' : `<p class="help">還是沒解決？<a href="https://lin.ee/ciPkSvH">問 LINE 客服</a>（週一到週五 09:00–21:00）</p>`) +
+    `<div class="btns"><button class="btn sec" type="button" data-copy="${a.id}">複製這題的連結</button></div></footer>`);
+  a.hidden = true;
+});
+
+/* 方案切換 */
+function setPlan(p){
+  document.body.dataset.plan = p; store.set('gokan-plan', p);
+  document.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
+}
+setPlan(store.get('gokan-plan') === 'old' ? 'old' : 'point');
+
+/* 網址 #book、#cancel… 對應每一題 */
+let homeY = 0, shown = 'home';
+function route(){
+  const id = location.hash.slice(1), a = byId[id];
+  if (shown === 'home' && a) homeY = lastY;
+  document.querySelectorAll('video').forEach(v => v.pause());
+  arts.forEach(x => x.hidden = x !== a);
+  $('#home').hidden = !!a;
+  document.title = (a ? a.dataset.q + '｜' : '') + '學生手冊 2027｜一對一！語感練功坊｜泥日教育';
+  if (a) { scrollTo(0,0); a.querySelector('h1').focus({preventScroll:true}); }
+  else scrollTo(0, shown === 'home' ? 0 : homeY);
+  shown = a ? id : 'home';
+}
+let lastY = 0;
+addEventListener('scroll', () => { if (!$('#home').hidden) lastY = scrollY }, {passive:true});
+addEventListener('hashchange', route);
+
+document.addEventListener('click', async e => {
+  const p = e.target.closest('[data-p]'), c = e.target.closest('[data-copy]');
+  if (p) setPlan(p.dataset.p);
+  if (c) {
+    const url = location.href.split('#')[0] + '#' + c.dataset.copy;
+    let ok = true;
+    try { await navigator.clipboard.writeText(url) } catch { ok = false; prompt('複製這個連結：', url) }
+    if (ok) { const t = document.createElement('div'); t.className = 'toast'; t.role = 'status'; t.textContent = '已複製連結'; document.body.append(t); setTimeout(() => t.remove(), 1800) }
+  }
+});
+
+/* 搜尋：比對標題、同義詞、全文；整句話也可以 */
+const norm = s => s.toLowerCase().replace(/[\s？?！!，,。、]/g, '');
+function find(q){
+  const n = norm(q), parts = q.trim().split(/\s+/).map(norm).filter(Boolean);
+  return arts.map(a => {
+    const t = norm(a.dataset.q), keys = a.dataset.k.split(' ').map(norm), body = norm(a.dataset.text);
+    let s = 0;
+    if (t.includes(n)) s += 60;
+    if (keys.some(k => k === n)) s += 50; else if (keys.some(k => k.includes(n))) s += 30;
+    s += keys.filter(k => k.length > 1 && n.length > k.length && n.includes(k)).length * 20;
+    if (parts.every(p => (t + keys.join('|') + body).includes(p))) s += 10;
+    return [s, a];
+  }).filter(x => x[0]).sort((x, y) => y[0] - x[0]).slice(0, 6).map(x => x[1]);
+}
+$('#q').addEventListener('input', e => {
+  const q = e.target.value, on = !!norm(q), r = on ? find(q) : [];
+  $('#results').hidden = !on; $('#browse').hidden = on;
+  $('#results').innerHTML = r.length ? r.map(row).join('') :
+    `<div class="none"><p>找不到「${esc(q.trim())}」。換個說法試試，或<a href="https://lin.ee/ciPkSvH">問 LINE 客服</a>。</p></div>`;
+});
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { const f = $('#results .row'); if (f) location.hash = f.getAttribute('href') } });
+
+/* 選課日與月曆 */
+const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const openDays = [...Array(12)].map((_, m) => new Date(YEAR, m, SELECT_DAY));
+const nx = openDays.find(d => d >= today);
+const msg = nx ? `下次開放預約：<b>${nx.getMonth()+1}/${nx.getDate()}（${WD[nx.getDay()]}）</b>，開放 <b>${(nx.getMonth()+1)%12+1} 月</b>的課` : '';
+['#next','#next2'].forEach(s => { $(s).innerHTML = msg; $(s).hidden = !msg });
+const md = s => { const d = new Date(s + 'T00:00'); return `${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）` };
+$('#hol').innerHTML = HOLIDAYS.map(([a,b,n]) => `<tr><th scope="row">${n}</th><td>${md(a)} – ${md(b)}</td></tr>`).join('');
+let cm = today.getFullYear() === YEAR ? today.getMonth() : (today.getFullYear() < YEAR ? 0 : 11);
+function cal(){
+  $('#ct').textContent = `${YEAR} 年 ${cm+1} 月`; $('#cp').disabled = cm === 0; $('#cn').disabled = cm === 11;
+  const lead = (new Date(YEAR, cm, 1).getDay() + 6) % 7, n = new Date(YEAR, cm+1, 0).getDate();
+  let h = '<tr>' + '<td></td>'.repeat(lead);
+  for (let i = 1; i <= n; i++) {
+    const d = new Date(YEAR, cm, i), k = iso(d), off = HOLIDAYS.some(([a,b]) => k >= a && k <= b);
+    const tags = []; if (off) tags.push('休假'); if (i === SELECT_DAY) tags.push('選課'); if (d.getDay() === 5 && !off) tags.push('影片');
+    h += `<td class="${off ? 'off' : i === SELECT_DAY ? 'open' : tags.length ? 'vid' : ''}">${i}${tags.map(t => `<span>${t}</span>`).join('')}</td>`;
+    if (d.getDay() === 0 && i < n) h += '</tr><tr>';
+  }
+  $('#cb').innerHTML = h + '</tr>';
+}
+$('#cp').onclick = () => { cm--; cal() }; $('#cn').onclick = () => { cm++; cal() };
+cal(); route();
+</script>
+</body>
+</html>
