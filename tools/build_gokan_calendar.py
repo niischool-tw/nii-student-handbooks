@@ -7,16 +7,16 @@
 ------------------------------------------------------
 - 每個月 20 號公告下個月的班表，並開放「下一個月」整個月的選課。
   例：1/20 開放 2 月的課。2027 年 1 月例外：沿用舊制，2026/12/21 開放。
-- 停課整段不上課，月曆上標紅字。
-- 每週五 10:00 公開下一週的預告與預習影片（停課日不標）。
+- 停課整段不上課，月曆上標紅底。
+- 每週五 10:00 公開下一週的預告與預習影片（寫在頁面說明，月曆不逐格標）。
 
 怎麼跑
 ------
     python3 tools/build_gokan_calendar.py
 
 會改寫 gokan/index.html 裡兩段標記之間的內容：
-    <!-- GOKAN-CAL:START --> ... <!-- GOKAN-CAL:END -->        十二個月的月曆頁
-    <!-- GOKAN-KEY:START --> ... <!-- GOKAN-KEY:END -->        「行事曆重點」頁的選課日與停課表
+    <!-- GOKAN-CAL:START --> ... <!-- GOKAN-CAL:END -->        全年月曆（一頁 12 個月）
+    <!-- GOKAN-KEY:START --> ... <!-- GOKAN-KEY:END -->        月曆上方的圖例與停課日期
 跑幾次結果都一樣，不會疊加。跑完會印出每個選課日與停課，並自動驗證。
 
 新年度要改哪裡
@@ -38,9 +38,9 @@ SELECT_TIME = ''         # 開放時間；Eli 2026-12-18 沒有指定幾點，�
 TIME_SP = f' {SELECT_TIME} ' if SELECT_TIME else ''
 # 開放 1 月選課的日子：2027 是交接年，沿用舊制的 2026/12/21（Eli 2026-11-17）
 JAN_SELECT = dt.date(2026, 12, 21)
-# 月曆上停課日顯示的字（Eli 2026-12-23 指定，不寫「停課」）
+# 停課日顯示的字（Eli 2026-12-23 指定，不寫「休假」）
 CLOSED = '泥日停課'
-# 停課（含頭含尾）。名稱顯示在「行事曆重點」頁，月曆上一律顯示 CLOSED
+# 停課（含頭含尾）。名稱和日期列在月曆上方
 # 來源：Drive「課程_日文讀書會_工作時程」→「課程時程表」分頁，標紅色的停課日
 #（Eli 2026-11-17 指定）。端午、中秋、國慶等單日國定假日照常上課。
 HOLIDAYS = [
@@ -51,8 +51,6 @@ HOLIDAYS = [
 ]
 # ────────────────────────────────────────────────────────
 
-MONTH_ZH = ['', '一月', '二月', '三月', '四月', '五月', '六月',
-            '七月', '八月', '九月', '十月', '十一月', '十二月']
 WD_ZH = '一二三四五六日'
 
 
@@ -74,87 +72,28 @@ def select_days():
     return days
 
 
-def month_grid(year, month):
-    first = dt.date(year, month, 1)
-    start = first - dt.timedelta(days=first.weekday())
-    last = (dt.date(year + (month == 12), month % 12 + 1, 1) - dt.timedelta(days=1))
-    end = last + dt.timedelta(days=6 - last.weekday())
-    days = []
-    d = start
-    while d <= end:
-        days.append(d)
+def mini_month(month):
+    """全年一頁用的小月曆：停課日標紅底，開放選課日標黃底圓圈。"""
+    first = dt.date(YEAR, month, 1)
+    out = [f'<i>{w}</i>' for w in WD_ZH]
+    d = first
+    while d.month == month:
+        cls = 'sel' if d.day == SELECT_DAY else 'off' if holiday_of(d) else ''
+        col = f' style="grid-column:{d.weekday() + 1}"' if d.day == 1 else ''
+        out.append(f'<span{" class=" + chr(34) + cls + chr(34) if cls else ""}{col}>{d.day}</span>')
         d += dt.timedelta(days=1)
-    return days
-
-
-def cell(d, month, sel):
-    out = d.month != month
-    cls = 'cal-cell' + (' cal-out' if out else '')
-    hol = holiday_of(d)
-    style = ''
-    inner = f'<div class="cal-date">{d.day}</div>'
-    if hol:
-        style = ' style="background:#FDF4FF"'
-        inner += f'<div class="cal-evt" style="color:#DC2626;font-weight:700;word-break:keep-all">{CLOSED.replace("停課", "<wbr>停課")}</div>'
-    if d in sel:
-        style = ' style="background:var(--a50);border-left:3px solid var(--a500);padding-left:4px"'
-        inner += (f'<div class="cal-evt cal-keep" style="color:var(--a500);font-weight:700">'
-                  f'⭐{TIME_SP or " "}公告班表・開放選課<br>（{next_month(d)} 月課程）</div>')
-    if d.weekday() == 4 and not hol:
-        inner += '<div class="cal-evt cal-evt-hi">10:00 下週預習影片</div>'
-    return f'    <div class="{cls}"{style}>{inner}</div>'
-
-
-def month_section(month, sel):
-    days = month_grid(YEAR, month)
-    rows = len(days) // 7
-    head = '\n'.join(
-        f'    <div style="background:var(--p500);color:#fff;padding:5px 6px;font-size:13px;font-weight:700;display:flex;align-items:center">{w}</div>'
-        for w in WD_ZH)
-    cells = '\n'.join(cell(d, month, sel) for d in days)
-    name = MONTH_ZH[month]
-    return f'''<!-- 月曆 ▪ {name} -->
-<section class="slide" data-title="{name}行事曆" data-tag="課程架構" data-icon="📆">
-<div class="card th-white">
-<div class="si" style="padding:8px 22px calc(var(--ctrl-h) + 4px)">
-  <div style="flex-shrink:0;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-    <div style="font-size:clamp(20px,3vw,32px);font-weight:800;color:var(--n800)">{name}</div>
-    <div style="font-size:14px;color:var(--text-muted)">每月 {SELECT_DAY} 號{TIME_SP}公告班表並開放下個月選課　<span style="font-size:clamp(18px,2.6vw,28px);font-weight:800;color:var(--p500);margin-left:8px">{YEAR}</span></div>
-  </div>
-  <div style="flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto repeat({rows},1fr);gap:1px;background:var(--border);padding:1px;border-radius:4px">
-{head}
-{cells}
-  </div>
-</div></div></section>
-'''
+    return f'<section class="mo"><h3>{month} 月</h3><div>{"".join(out)}</div></section>'
 
 
 def fmt(d):
-    return f'{d.month}/{d.day}（{WD_ZH[d.weekday()]}）'
+    return (f'{d.year}/' if d.year != YEAR else '') + f'{d.month}/{d.day}（{WD_ZH[d.weekday()]}）'
 
 
-def key_block(sel):
-    sel_li = '\n'.join(
-        f'          <div style="background:var(--n100);border-radius:6px;padding:5px 8px;font-size:14px;color:var(--text);border-left:3px solid var(--a300)">'
-        f'{(str(d.year) + "/") if d.year != YEAR else ""}{fmt(d)} → <strong>{next_month(d)} 月</strong></div>'
-        for d in sel)
-    hol_li = '\n'.join(
-        f'        <li><span class="ri">🏖️</span><div><strong>{name}</strong>　{a.month}/{a.day} – {b.month}/{b.day}</div></li>'
-        for a, b, name in HOLIDAYS if b.year >= YEAR and a.year <= YEAR)
-    return f'''    <div class="col">
-      <h3>⭐ 班表公告・選課開放日（每月 {SELECT_DAY} 號{TIME_SP.rstrip()}）</h3>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-{sel_li}
-      </div>
-      <div class="note" style="margin-top:8px">每月 {SELECT_DAY} 號公告下個月班表並開放選課，可一次預約下一個月整個月的口說課</div>
-    </div>
-    <div class="col">
-      <h3>🏖️ {CLOSED}（這幾天不上課）</h3>
-      <ul class="rlist tight" style="margin-top:0">
-{hol_li}
-      </ul>
-      <div class="note" style="margin-top:8px">🎬 每週五 10:00 公開下一週的預告與預習影片</div>
-    </div>'''
+def key_block():
+    hol = '、'.join(f'<nobr>{name} {fmt(a)}–{fmt(b)}</nobr>' for a, b, name in HOLIDAYS)
+    return (f'<ul class="key"><li><span class="sel">{SELECT_DAY}</span>{TIME_SP.strip()}開放預約下個月的課'
+            f'（{YEAR} 年 1 月的課是 {fmt(JAN_SELECT)}開放）</li>\n'
+            f'<li><span class="off">日</span>{CLOSED}，不上課：{hol}</li></ul>')
 
 
 def replace(src, tag, body):
@@ -164,26 +103,26 @@ def replace(src, tag, body):
     return pat.sub(lambda m: m.group(1) + body + '\n' + m.group(2), src)
 
 
-def verify(src, sel):
+def verify(src):
     errs = []
-    if len(sel) != 13:
-        errs.append(f'選課日應有 13 個（前一年 12 月＋今年 12 個月），實際 {len(sel)}')
-    for d in sel[1:]:
-        if d.day != SELECT_DAY:
-            errs.append(f'選課日 {d} 不是 {SELECT_DAY} 號')
-    if src.count('行事曆" data-tag="課程架構"') != 12:
-        errs.append('月曆頁不是 12 張')
-    if '｜W' in src:
-        errs.append('月曆裡還有舊的 W 週次標示')
+    if src.count('class="mo"') != 12:
+        errs.append('月曆不是 12 個月')
+    if src.count('class="sel">') != 13:   # 12 個月＋圖例
+        errs.append('開放選課日不是每月一天')
+    days = {a + dt.timedelta(days=i) for a, b, _ in HOLIDAYS for i in range((b - a).days + 1)}
+    want = sum(d.year == YEAR and d.day != SELECT_DAY for d in days) + 1   # ＋圖例
+    got = len(re.findall(r'<span class="off"', src))
+    if got != want:
+        errs.append(f'停課日應有 {want} 格，實際 {got}')
     return errs
 
 
 def main():
     sel = select_days()
     src = HTML.read_text(encoding='utf-8')
-    months = '\n'.join(month_section(m, sel) for m in range(1, 13))
+    months = '<div class="year">\n' + '\n'.join(mini_month(m) for m in range(1, 13)) + '\n</div>'
     src = replace(src, 'GOKAN-CAL', months)
-    src = replace(src, 'GOKAN-KEY', key_block(sel))
+    src = replace(src, 'GOKAN-KEY', key_block())
     HTML.write_text(src, encoding='utf-8')
 
     print(f'{YEAR} 語感練功坊行事曆｜每月 {SELECT_DAY} 號{TIME_SP}公告班表並開放下個月選課')
@@ -192,7 +131,7 @@ def main():
         print(f'  選課　{d}（{WD_ZH[d.weekday()]}）→ {next_month(d)} 月{warn}')
     for a, b, name in HOLIDAYS:
         print(f'  停課　{name}　{a} – {b}')
-    errs = verify(src, sel)
+    errs = verify(src)
     if errs:
         print('\n'.join('❌ ' + e for e in errs))
         sys.exit(1)
