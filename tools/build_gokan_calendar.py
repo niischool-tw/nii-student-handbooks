@@ -8,15 +8,15 @@
 - 每個月 20 號公告下個月的班表，並開放「下一個月」整個月的選課。
   例：1/20 開放 2 月的課。2027 年 1 月例外：沿用舊制，2026/12/21 開放。
 - 停課整段不上課，月曆上標紅底。
-- 每週五 10:00 公開下一週的預告與預習影片（寫在頁面說明，月曆不逐格標）。
+- 每週五 10:00 公開下一週的預告與預習影片（停課日不標）。
 
 怎麼跑
 ------
     python3 tools/build_gokan_calendar.py
 
 會改寫 gokan/index.html 裡兩段標記之間的內容：
-    <!-- GOKAN-CAL:START --> ... <!-- GOKAN-CAL:END -->        全年月曆（一頁 12 個月）
-    <!-- GOKAN-KEY:START --> ... <!-- GOKAN-KEY:END -->        月曆上方的圖例與停課日期
+    <!-- GOKAN-CAL:START --> ... <!-- GOKAN-CAL:END -->        12 個月的月曆（一次顯示一個月）
+    <!-- GOKAN-KEY:START --> ... <!-- GOKAN-KEY:END -->        「重要日期」頁的停課日期
 跑幾次結果都一樣，不會疊加。跑完會印出每個選課日與停課，並自動驗證。
 
 新年度要改哪裡
@@ -40,7 +40,7 @@ TIME_SP = f' {SELECT_TIME} ' if SELECT_TIME else ''
 JAN_SELECT = dt.date(2026, 12, 21)
 # 停課日顯示的字（Eli 2026-12-23 指定，不寫「休假」）
 CLOSED = '泥日停課'
-# 停課（含頭含尾）。名稱和日期列在月曆上方
+# 停課（含頭含尾）。名稱和日期列在「重要日期」頁
 # 來源：Drive「課程_日文讀書會_工作時程」→「課程時程表」分頁，標紅色的停課日
 #（Eli 2026-11-17 指定）。端午、中秋、國慶等單日國定假日照常上課。
 HOLIDAYS = [
@@ -72,17 +72,23 @@ def select_days():
     return days
 
 
-def mini_month(month):
-    """全年一頁用的小月曆：停課日標紅底，開放選課日標黃底圓圈。"""
-    first = dt.date(YEAR, month, 1)
+def month_grid(month):
+    """一個月的大月曆，頁面上一次顯示一個月。<u> 包的字只在電腦版顯示。"""
+    d = dt.date(YEAR, month, 1)
     out = [f'<i>{w}</i>' for w in WD_ZH]
-    d = first
     while d.month == month:
-        cls = 'sel' if d.day == SELECT_DAY else 'off' if holiday_of(d) else ''
+        cls, txt = '', ''
+        if d.day == SELECT_DAY:
+            cls, txt = 'sel', f'開放<wbr>預約<u> {next_month(d)} 月</u>'
+        elif holiday_of(d):
+            cls, txt = 'off', CLOSED[:2] + '<wbr>' + CLOSED[2:]
+        elif d.weekday() == 4:
+            cls, txt = 'vid', '預習<wbr>影片'
         col = f' style="grid-column:{d.weekday() + 1}"' if d.day == 1 else ''
-        out.append(f'<span{" class=" + chr(34) + cls + chr(34) if cls else ""}{col}>{d.day}</span>')
+        out.append(f'<span{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}{col}><b>{d.day}</b>'
+                   + (f'<em>{txt}</em>' if txt else '') + '</span>')
         d += dt.timedelta(days=1)
-    return f'<section class="mo"><h3>{month} 月</h3><div>{"".join(out)}</div></section>'
+    return f'<div class="mo" data-y="{YEAR}">{"".join(out)}</div>'
 
 
 def fmt(d):
@@ -90,10 +96,14 @@ def fmt(d):
 
 
 def key_block():
-    hol = '、'.join(f'<nobr>{name} {fmt(a)}–{fmt(b)}</nobr>' for a, b, name in HOLIDAYS)
-    return (f'<ul class="key"><li><span class="sel">{SELECT_DAY}</span>{TIME_SP.strip()}開放預約下個月的課'
-            f'（{YEAR} 年 1 月的課是 {fmt(JAN_SELECT)}開放）</li>\n'
-            f'<li><span class="off">日</span>{CLOSED}，不上課：{hol}</li></ul>')
+    def short(d):
+        return (f'{d.year}/' if d.year != YEAR else '') + f'{d.month}/{d.day}'
+    cards = '\n'.join(
+        f'<div class="card r"><h3>{name}停課</h3><span class="big" style="font-size:1.7em">{short(a)} – {short(b)}</span>'
+        f'<p>週{WD_ZH[a.weekday()]}到週{WD_ZH[b.weekday()]}，{(b - a).days + 1} 天不上課</p></div>'
+        for a, b, name in HOLIDAYS)
+    return (f'<div class="cards two">\n{cards}\n</div>\n'
+            f'<p class="tip">{TIME_SP.strip()}例：1/{SELECT_DAY} 開放 2 月的課。{YEAR} 年 1 月的課是 {fmt(JAN_SELECT)}開放。</p>')
 
 
 def replace(src, tag, body):
@@ -105,12 +115,12 @@ def replace(src, tag, body):
 
 def verify(src):
     errs = []
-    if src.count('class="mo"') != 12:
+    if src.count('class="mo" ') != 12:
         errs.append('月曆不是 12 個月')
-    if src.count('class="sel">') != 13:   # 12 個月＋圖例
+    if len(re.findall('<span class="sel"', src)) != 12:
         errs.append('開放選課日不是每月一天')
     days = {a + dt.timedelta(days=i) for a, b, _ in HOLIDAYS for i in range((b - a).days + 1)}
-    want = sum(d.year == YEAR and d.day != SELECT_DAY for d in days) + 1   # ＋圖例
+    want = sum(d.year == YEAR and d.day != SELECT_DAY for d in days)
     got = len(re.findall(r'<span class="off"', src))
     if got != want:
         errs.append(f'停課日應有 {want} 格，實際 {got}')
@@ -120,7 +130,7 @@ def verify(src):
 def main():
     sel = select_days()
     src = HTML.read_text(encoding='utf-8')
-    months = '<div class="year">\n' + '\n'.join(mini_month(m) for m in range(1, 13)) + '\n</div>'
+    months = '\n'.join(month_grid(m) for m in range(1, 13))
     src = replace(src, 'GOKAN-CAL', months)
     src = replace(src, 'GOKAN-KEY', key_block())
     HTML.write_text(src, encoding='utf-8')
