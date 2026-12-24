@@ -81,13 +81,24 @@ nobr{white-space:nowrap}
 .time b{display:block;font-size:24px;line-height:1.4;color:var(--teal);font-weight:700}
 .time .no2 b{color:var(--red)}
 .time span{color:var(--soft);font-weight:600}
-/* 算式 */
-.sum{margin-top:30px;display:grid;gap:10px}
-.sum div{background:#fff;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.sum strong{font-size:28px;font-weight:700;white-space:nowrap}
-.sum div:last-child{background:var(--teal);color:#fff}
-.sum div:last-child span{color:#fff}
-.sum span{color:var(--soft)}
+/* 換算例子 */
+.ex{display:grid;gap:10px;margin-top:14px}
+.ex li{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 18px;color:var(--soft)}
+.ex b{color:var(--ink)}
+/* 退費時間軸：手機直的、電腦橫的 */
+.rule{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:20px 20px 22px}
+.rule h3{font-size:22px;line-height:1.4;font-weight:700;color:var(--teal)}
+.rule.old{background:#F6F8F8}.rule.old h3{color:var(--soft)}
+.rh p{color:var(--ink);font-weight:600}
+.tl{display:grid;margin-top:16px}
+.tl li{--c:#2A9E97;--t:var(--teal);position:relative;padding:0 0 18px 30px;line-height:1.5;color:var(--soft)}
+.tl .o{--c:var(--orange);--t:var(--otext)}.tl .r{--c:#F5756E;--t:var(--red)}
+.tl li::before{content:"";position:absolute;z-index:1;left:0;top:4px;width:17px;height:17px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tl li::after{content:"";position:absolute;left:7px;top:8px;bottom:-4px;width:3px;background:var(--c)}
+.tl li:last-child{padding-bottom:0}.tl li:last-child::after{display:none}
+.tl span{display:block;color:var(--ink);font-weight:600}
+.tl b{display:block;font-size:25px;line-height:1.35;color:var(--t)}
+.eg{margin-top:16px;background:var(--cream);border-radius:10px;padding:8px 16px;color:var(--ink)}
 /* 月曆：12 個月一頁列完 */
 .year{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:20px}
 .mo h3{font-size:18px;font-weight:700;line-height:1.4;color:var(--teal);margin-bottom:4px}
@@ -121,11 +132,12 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
   html{font-size:clamp(16px,2.3vh,20px)}
   .js,.js body{height:100%}
   .js body{display:flex;flex-direction:column;overflow:hidden;font-size:1.1rem}
-  .bar{flex-wrap:nowrap;padding:0 20px;min-height:54px}
+  .bar{max-width:none;flex-wrap:nowrap;padding:0 60px;min-height:54px}
   .tabs{order:0;width:auto;grid-template-columns:repeat(5,auto)}
   .tabs a{min-height:54px;padding:0 18px;font-size:16px}
   #book{flex:1;overflow:auto;min-height:0}
   .pg{padding:1.6rem 40px;min-height:100%}
+  .in{max-width:none}
   .js .pg{display:none}.js .pg.on{display:flex;align-items:center}
   .pg h2{font-size:2.8rem}
   .sub{font-size:1.4rem;margin-top:.5rem}
@@ -135,7 +147,6 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
   .card h3{font-size:1.5rem}
   .big{font-size:3.3rem}
   .five .big{font-size:2.7rem}.five .card{padding:1.5rem 1.2rem}
-  .ref .big{font-size:2.3rem}
   .no{width:2.6rem;height:2.6rem;font-size:1.3rem;margin-bottom:1rem}
   .tip,.warn{margin-top:1.4rem}
   .cover h1{font-size:6rem}.cover .name{font-size:2rem}.cover .sub{margin-top:1.6rem}
@@ -151,8 +162,6 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
   .time>div{border-left:0;border-radius:18px 0 0 18px;padding:2rem}
   .time>.no2{border-radius:0 18px 18px 0;border-left:5px solid var(--red)}
   .time b{font-size:2rem}
-  .sum{grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2rem}
-  .sum div{display:block;padding:1.5rem}.sum strong{display:block;font-size:2.4rem}
   .ch{display:flex;justify-content:space-between;align-items:flex-end}.key{margin:0;font-size:1.05rem}
   .year{grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:1rem}
   #calendar{padding-top:1rem;padding-bottom:1rem}
@@ -160,11 +169,27 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
   .mo h3{font-size:1.15rem}.mo div{font-size:.84rem;line-height:1.42rem}
   .check{gap:.9rem}.check label{min-height:4rem;font-size:1.15rem}
   .foot{display:block;border-top:1px solid var(--line);background:#fff}
-  .foot>div{max-width:1240px;margin:auto;height:53px;padding:0 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;font-size:16px}
-  .foot button{min-height:44px;border:0;background:none;color:var(--teal);font-weight:600;cursor:pointer;justify-self:start;padding:0 4px}
+  .foot>div{height:53px;padding:0 60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;font-size:16px}
+  .foot button{min-height:44px;border:0;background:none;color:var(--teal);font-weight:600;cursor:pointer;justify-self:start;padding:0}
   .foot #next{justify-self:end}
   .foot button:disabled{visibility:hidden}
+  .find{padding:0}
+  .ex{grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .rule{display:grid;grid-template-columns:11.5rem 1fr;gap:0 1.6rem;padding:1.1rem 1.6rem;margin-top:.9rem}
+  .rule h3{font-size:1.5rem}.rh p{margin-top:.2rem;font-size:1rem;line-height:1.5}
+  .tl{grid-template-columns:repeat(4,1fr);margin-top:.3rem}
+  .tl li{padding:1.4rem 1rem 0 0;font-size:1rem}
+  .tl li::before{left:0;top:0}
+  .tl li::after{left:0;right:0;top:7px;bottom:auto;width:auto;height:3px}
+  .tl li:last-child::after{display:block}
+  .tl b{font-size:1.5rem}
+  .rule .eg{grid-column:1/-1;margin-top:.8rem;padding:.35rem 1rem}
+  #refund{padding-top:1rem;padding-bottom:1rem}#refund .ch{justify-content:flex-start;align-items:baseline;gap:1.6rem}#refund .sub{margin:0}
+  #refund .tip{margin-top:.8rem;font-size:1rem;line-height:1.6}
+  #cancel .time,#late .time{margin-top:1.4rem}#cancel .time>div,#late .time>div{padding:1.4rem 2rem}
+  #cancel .cards,#late .cards{margin-top:1.2rem}#late .tip{margin-top:1rem}
 }
+@media(min-width:1200px){.pg:not(.media){padding-left:120px;padding-right:120px}}
 </style>
 </head>
 <body>
@@ -189,8 +214,8 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 <section class="pg " id="week" data-ch="0" data-t="一堂課的流程" data-k="循環 每週"><div class="in">
 <h2>一堂課的流程</h2>
 <p class="sub">每堂課都是這<b>四步</b>。</p><div class="cards " style="--n:4">
-<div class="card"><span class="no">1</span><h3>約課</h3><p>每月 20 號開放下個月的課，最晚課前 1 小時約好。</p></div>
-<div class="card"><span class="no">2</span><h3>預習</h3><p>每週五 10:00 公開下一週的預告和影片。</p></div>
+<div class="card"><span class="no">1</span><h3>約課</h3><p>每月 20 號，開放下個月選課。最晚課前 1 小時約好。</p></div>
+<div class="card"><span class="no">2</span><h3>預習</h3><p>每週五 10:00 公開下一週的預習影片。</p></div>
 <div class="card"><span class="no">3</span><h3>上課</h3><p>和母語老師一對一，全日文對話 50 分鐘。</p></div>
 <div class="card"><span class="no">4</span><h3>複習</h3><p>看老師評語、下載錄影、領單字例句表。</p></div>
 </div>
@@ -200,19 +225,10 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 <h2>先記住這 5 個數字</h2>
 <p class="sub">最常用到的規則，<b>都在這裡</b>。</p><div class="cards five" style="--n:5">
 <div class="card"><span class="big">1<small>堂</small></span><p>每週最多預約 1 堂</p></div>
-<div class="card"><span class="big">20<small>號</small></span><p>每月 20 號開放下個月的課</p></div>
+<div class="card"><span class="big">20<small>號</small></span><p>每月 20 號，開放下個月選課</p></div>
 <div class="card"><span class="big">1<small>小時</small></span><p>預約、取消，都要在課前 1 小時完成</p></div>
 <div class="card"><span class="big">15<small>分鐘</small></span><p>超過 15 分鐘沒進教室，扣 1 點</p></div>
 <div class="card"><span class="big">8<small>天</small></span><p>錄影在上課後 8 天內下載</p></div>
-</div>
-</div></section>
-
-<section class="pg " id="fit" data-ch="1" data-t="這堂課適合我嗎？" data-k="程度 N4 體驗課 須知 退課"><div class="in">
-<h2>這堂課適合我嗎？</h2>
-<p class="sub">全程用日文和母語老師對話，<b>比較不著重文法說明</b>。</p><div class="cards " style="--n:3">
-<div class="card"><span class="big">N4<small>以上</small></span><p>建議的日文程度。熟悉動詞變化、て形句型的概念，效果會更好。</p></div>
-<div class="card"><h3>先上一堂體驗課</h3><p>報名正式課程前，需要先上過一對一體驗課，確認程度和上課方式都適合你。</p></div>
-<div class="card"><h3>開課後想退課</h3><p>因為程度關係自己申請退課，依照<a href="#refund">退費規定</a>辦理。</p></div>
 </div>
 </div></section>
 
@@ -250,7 +266,7 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 
 <section class="pg cream" id="check" data-ch="1" data-t="上課前確認清單" data-k="準備 第一次"><div class="in">
 <h2>上課前確認清單</h2>
-<p class="sub">做完一項勾一項，<b>下次打開還會記得</b>。</p><ul class="check"><li><label><input type="checkbox">加入 LINE 客服，留言註冊姓名和信箱</label></li><li><label><input type="checkbox">在電腦、手機或平板裝好 Zoom（建議）</label></li><li><label><input type="checkbox">完成 Zoom 喇叭和麥克風測試</label></li><li><label><input type="checkbox">準備好視訊鏡頭（建議開鏡頭上課）</label></li><li><label><input type="checkbox">確認預約頁面是你所在地的時間</label></li><li><label><input type="checkbox">完成本週口說課預約</label></li><li><label><input type="checkbox">看過本週預告和預習影片（建議）</label></li><li><label><input type="checkbox">加入泥日學員社群（自由參加）</label></li></ul>
+<p class="sub">做完一項勾一項，<b>下次打開還會記得</b>。</p><ul class="check"><li><label><input type="checkbox">加入 LINE 客服，留言註冊姓名和信箱</label></li><li><label><input type="checkbox">在電腦、手機或平板裝好 Zoom（建議）</label></li><li><label><input type="checkbox">完成 Zoom 喇叭和麥克風測試</label></li><li><label><input type="checkbox">準備好視訊鏡頭（建議開鏡頭上課）</label></li><li><label><input type="checkbox">確認預約頁面是你所在地的時間</label></li><li><label><input type="checkbox">完成本週口說課預約</label></li><li><label><input type="checkbox">看過預習影片，用「備課泥師父」預習（建議）</label></li><li><label><input type="checkbox">加入泥日學員社群（自由參加）</label></li></ul>
 </div></section>
 
 <section class="pg " id="points" data-ch="2" data-t="點數怎麼用？" data-k="點數制 到期 期限 使用期間 方案 效期"><div class="in">
@@ -259,7 +275,7 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 <div class="card"><span class="big">12<small>堂</small></span><h3>14 週內用完</h3></div>
 <div class="card"><span class="big">24<small>堂</small></span><h3>28 週內用完</h3></div>
 <div class="card"><span class="big">48<small>堂</small></span><h3>56 週內用完</h3></div>
-</div><p class="tip">到期沒用完的點數不退費。泥日公告的停課週不算在使用期間內，到期日會往後延。</p>
+</div><p class="tip"><b>2026/12/28 起新報名的同學，都適用點數制。</b>到期沒用完的點數不退費。泥日公告的停課週不算在使用期間內，到期日會往後延。</p>
 </div></section>
 
 <section class="pg mint" id="point-rules" data-ch="2" data-t="點數的使用規則" data-k="贈送 加購 轉換"><div class="in">
@@ -288,7 +304,7 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 
 <section class="pg cream" id="dates" data-ch="2" data-t="2027 年重要日期" data-k="停課 休假 放假 過年 春節 清明 跨年 選課日 開放日 班表"><div class="in">
 <h2>2027 年重要日期</h2>
-<p class="sub">每月 <b>20 號</b>，開放下個月整個月的課。</p>
+<p class="sub">每月 <b>20 號</b>，開放下個月選課。</p>
 <!-- GOKAN-KEY:START -->
 <div class="cards two">
 <div class="card r"><h3>跨年停課</h3><span class="big" style="font-size:1.7em">2026/12/28 – 1/3</span><p>週一到週日，7 天不上課</p></div>
@@ -303,7 +319,7 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 
 <section class="pg mint" id="calendar" data-ch="2" data-t="2027 年月曆" data-k="月曆 日曆 行事曆 停課 休假 放假 班表"><div class="in">
 <div class="ch"><div><h2>2027 年月曆</h2><p class="sub">每週五 <b>10:00</b> 公開下一週的預習影片。</p></div>
-<ul class="key"><li><span class="sel">20</span>開放預約下個月的課</li><li><span class="off">日</span>泥日停課</li></ul></div>
+<ul class="key"><li><span class="sel">20</span>開放下個月選課</li><li><span class="off">日</span>泥日停課</li></ul></div>
 <!-- GOKAN-CAL:START -->
 <div class="year">
 <section class="mo"><h3>1 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span class="off" style="grid-column:5">1</span><span class="off">2</span><span class="off">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></section>
@@ -324,18 +340,18 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 
 <section class="pg " id="cancel" data-ch="2" data-t="怎麼取消或更改預約？" data-k="請假 改時間 改期 換時間 退點"><div class="in">
 <h2>怎麼取消或更改預約？</h2>
-<p class="sub">課程開始 <b>1 小時以前</b>自己取消，點數會退回。</p><div class="time"><div><span>14:00 以前</span><b>可以取消，點數退回</b></div><div class="no2"><span>14:00 到 15:00 上課</span><b>不能取消或更改，扣 1 點</b></div></div><p class="tip">以 15:00 的課為例。</p><div class="cards " style="--n:2">
+<p class="sub">看<b>距離你那堂課開始</b>還有多久。每堂課的期限都不一樣。</p><div class="time"><div><span>距離上課 1 小時以上</span><b>可以取消，點數退回</b></div><div class="no2"><span>距離上課不到 1 小時</span><b>不能取消或更改，扣 1 點</b></div></div><ul class="ex"><li><b>10:00</b> 的課，最晚 <b>9:00</b> 取消</li><li><b>15:00</b> 的課，最晚 <b>14:00</b> 取消</li><li><b>20:00</b> 的課，最晚 <b>19:00</b> 取消</li></ul><div class="cards " style="--n:2">
 <div class="card"><h3>想改時間</h3><p>先取消，再重新預約。同一週還有空位，就可以約其他時間。</p></div>
 <div class="card"><h3>這週不方便上課</h3><p>不用預約就好，不會扣點。</p></div>
 </div>
 </div></section>
 
-<section class="pg mint" id="preview" data-ch="3" data-t="預習影片在哪裡看？" data-k="預告 課前影片 單字"><div class="in">
-<h2>預習影片在哪裡看？</h2>
-<p class="sub">每週五 <b>10:00</b> 公開下一週的影片。登入 <a href="https://nii.school/login" target="_blank" rel="noopener">nii.school</a>，到「<a href="https://nii.school/learning" target="_blank" rel="noopener">學習中心</a>」的語感練功坊課程裡看。</p><div class="cards " style="--n:2">
-<div class="card"><h3>本週預告</h3><p>說明這週的主要話題，先了解談話方向，提早準備，上課不再緊張。</p></div>
-<div class="card"><h3>課前影片</h3><p>介紹課程相關的單字和例句，輕鬆暖身，快速進入語言情境。</p></div>
-</div>
+<section class="pg mint" id="preview" data-ch="3" data-t="如何學習？" data-k="預習 預習影片 預告 課前影片 單字 泥師父 備課 AI"><div class="in">
+<h2>如何學習？</h2>
+<p class="sub">上課前，建議先看<b>課前預習影片</b>，再用<b>「備課泥師父」</b>預習。</p><div class="cards " style="--n:2">
+<div class="card"><span class="no">1</span><h3>看課前預習影片</h3><p>先了解這週的主要話題，認識相關的單字和例句。</p></div>
+<div class="card"><span class="no">2</span><h3>用「備課泥師父」預習</h3><p>AI 預習工具，會告訴你這週的主題、建議單字和話題方向。輸入<b>你的上課日期</b>，就會找到那一週的內容。</p></div>
+</div><p class="tip">每週五 <b>10:00</b> 公開下一週的內容。登入 <a href="https://nii.school/login" target="_blank" rel="noopener">nii.school</a>，到「<a href="https://nii.school/learning" target="_blank" rel="noopener">學習中心</a>」的語感練功坊課程裡看。</p>
 </div></section>
 
 <section class="pg " id="enter" data-ch="3" data-t="怎麼進教室？" data-k="上課連結 會議 信件 找不到"><div class="in">
@@ -353,7 +369,7 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 
 <section class="pg " id="late" data-ch="3" data-t="遲到了怎麼辦？" data-k="遲到 缺席 沒出席 no show 補課"><div class="in">
 <h2>遲到了怎麼辦？</h2>
-<p class="sub"><b>15 分鐘內</b>進教室，照常上課。</p><div class="time"><div><span>15:00 到 15:15</span><b>照常上課</b></div><div class="no2"><span>超過 15:15 還沒進教室</span><b>算缺席，扣 1 點，課程結束</b></div></div><p class="tip">以 15:00 的課為例。</p><div class="cards " style="--n:2">
+<p class="sub"><b>15 分鐘內</b>進教室，照常上課。</p><div class="time"><div><span>開課後 15 分鐘內進教室</span><b>照常上課</b></div><div class="no2"><span>開課超過 15 分鐘還沒進教室</span><b>算缺席（No Show），扣 1 點，課程結束</b></div></div><p class="tip">例：10:00 的課，最晚 10:15 進教室；20:00 的課，最晚 20:15 進教室。</p><div class="cards " style="--n:2">
 <div class="card"><h3>缺席的那一週</h3><p>不能再預約同一週的課（用單堂加購點數約的課除外）。</p></div>
 <div class="card"><h3>沒有補課影片</h3><p>點數制不提供沒出席課程的補課影片。</p></div>
 </div>
@@ -362,9 +378,9 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 <section class="pg mint" id="charge" data-ch="3" data-t="什麼情況會扣點？" data-k="網路 斷線 老師請假 扣點 申訴"><div class="in">
 <h2>什麼情況會扣點？</h2>
 <p class="sub">自己的原因會扣點，<b>泥日的原因不會</b>。</p><div class="cards " style="--n:2">
-<div class="card r"><h3>會扣 1 點</h3><ul><li>缺席，或開課超過 15 分鐘才到</li><li>自己的設備或網路問題，沒辦法上課</li><li>課程開始前 1 小時內才想取消</li></ul></div>
-<div class="card g"><h3>不會扣點</h3><ul><li>這週沒有預約</li><li>課程開始 1 小時以前自己取消</li><li>泥日停課、老師請假或遲到超過 15 分鐘、泥日的系統出問題（點數退回，使用期間不延長）</li></ul></div>
-</div><p class="tip">對扣點有疑問，請在課後 3 天內附上截圖或說明，寄到 <a href="mailto:service@nii.school">service@nii.school</a>。</p>
+<div class="card r"><h3>會扣 1 點</h3><ul><li>缺席（No Show），或開課超過 15 分鐘進入教室</li><li>自己的設備或網路問題，沒辦法上課</li><li>課程開始前 1 小時內才想取消</li></ul></div>
+<div class="card g"><h3>不會扣點</h3><ul><li>當週沒有預約</li><li>課程開始 1 小時以前自己取消</li><li>泥日停課、老師請假或缺席（No Show）、老師開課超過 15 分鐘才進入教室、泥日的系統出問題（點數退回，使用期間不延長）</li></ul></div>
+</div><p class="tip">對扣點有疑問，請在課後 3 天內詢問<a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">官方 LINE 客服</a>，並附上截圖或說明。</p>
 </div></section>
 
 <section class="pg " id="recording" data-ch="4" data-t="怎麼下載課程錄影？" data-k="錄影檔 回放 複習"><div class="in">
@@ -398,47 +414,33 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 </div><p class="tip">例：想從 3/8（一）開始保留，最晚 3/7（日）23:59 前申請。</p>
 </div></section>
 
-<section class="pg mint" id="extra" data-ch="5" data-t="想多上幾堂怎麼辦？" data-k="單堂加購 加購 600 價格"><div class="in">
+<section class="pg mint" id="extra" data-ch="5" data-t="想多上幾堂怎麼辦？" data-k="單堂加購 加購 600 480 價格"><div class="in">
 <h2>想多上幾堂怎麼辦？</h2>
-<p class="sub">在籍同學都可以<b>單堂加購</b>。</p><div class="cards " style="--n:3">
-<div class="card"><span class="big">600<small>元</small></span><p>每點的價格。</p></div>
-<div class="card"><h3>不受每週 1 堂限制</h3><p>用加購點數預約的課，不算在每週 1 堂的上限裡。</p></div>
-<div class="card"><h3>到期沒用完，退 8 成</h3><p>要在方案的使用期間內預約。沒用完的，每點退 480 元。</p></div>
+<p class="sub">可以<b>單堂加購</b>，每點 600 元，1 點上 1 堂，不限數量。</p><div class="cards " style="--n:4">
+<div class="card"><h3>誰可以買</h3><p>在籍同學，也就是方案還在使用期間內。保留學籍中也可以先買，保留結束後再約課。</p></div>
+<div class="card"><h3>怎麼買</h3><p>用 <a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">LINE 客服</a>告訴我們想加購幾點，小編會傳購買連結給你。</p></div>
+<div class="card"><h3>什麼時候用</h3><p>要在方案的使用期間內預約使用。用加購點數約的課，不算在每週 1 堂的上限裡。</p></div>
+<div class="card"><h3>沒用完</h3><p>使用期間結束時還沒用完的，退 8 成，每點退 480 元。</p></div>
 </div>
 </div></section>
 
-<section class="pg " id="refund" data-ch="5" data-t="退費怎麼算？" data-k="退錢 違約金 退課 終止"><div class="in">
-<h2>退費怎麼算？</h2>
-<p class="sub">看你<b>第一次扣點</b>過了多久。這頁適用點數制。</p><div class="cards ref" style="--n:4">
-<div class="card g"><p>還沒扣過點</p><span class="big">全額</span><p>使用期間內申請，退全部費用。</p></div>
-<div class="card g"><p>7 天內</p><span class="big">剩餘金額</span><p>扣掉已用點數的費用，不收違約金。</p></div>
-<div class="card o"><p>超過 7 天</p><span class="big">剩餘 8 成</span><p>扣掉已用點數的費用，再扣 20% 違約金。</p></div>
-<div class="card r"><p>使用期間結束後</p><span class="big">不受理</span><p>單堂加購沒用完的，退 8 成。</p></div>
-</div>
-</div></section>
-
-<section class="pg cream" id="refund-example" data-ch="5" data-t="退費計算範例" data-k="每點均價 違約金 試算"><div class="in">
-<h2>退費計算範例</h2>
-<p class="sub">付 12,000 元買 12 點，用了 4 點，<b>超過 7 天</b>後申請。</p><div class="sum"><div><span>付了</span><strong>12,000</strong></div><div><span>已用 4 點，每點 1,000 元</span><strong>− 4,000</strong></div><div><span>再扣 20%</span><strong>− 1,600</strong></div><div><span>可以退</span><strong>6,400 元</strong></div></div><p class="tip">每點均價＝實付金額 ÷ 方案點數，贈送的點數不計入退費。因泥日的原因終止，不扣 20%。從原方案轉換的同學，照方案轉換同意書第七條計算。</p>
+<section class="pg " id="refund" data-ch="5" data-t="退費規定" data-k="退費怎麼算 退錢 違約金 退課 終止 試算 每點均價 原方案 舊方案 新規定"><div class="in">
+<div class="ch"><h2>退費規定</h2><p class="sub"><b>2026/12/28 起新報名</b>的同學，一律採用新規定。</p></div>
+<div class="rule"><div class="rh"><h3>新規定</h3><p>2026/12/28 起新報名</p></div>
+<ol class="tl"><li><span>還沒扣過點</span><b>全額退費</b>使用期間內都可以申請</li><li><span>第一次扣點後 7 天內</span><b>退剩餘金額</b>扣掉已用點數的費用</li><li class="o"><span>第一次扣點超過 7 天</span><b>退剩餘金額的 8 成</b>扣掉已用點數，<nobr>再扣 20% 違約金</nobr></li><li class="r"><span>使用期間結束後</span><b>不退費</b>單堂加購沒用完的，退 8 成</li></ol>
+<p class="eg">例：付 12,000 元買 12 點，用了 4 點，超過 7 天後申請。12,000 − 4,000 ＝ 8,000，再扣 20%，<b>退 6,400 元</b>。</p></div>
+<div class="rule old"><div class="rh"><h3>原規定</h3><p>2026/12/27 以前報名，<nobr>維持原方案</nobr></p></div>
+<ol class="tl"><li><span>未開課前</span><b>退 100%</b></li><li class="o"><span>開課後，未達 1/3</span><b>退 50%</b></li><li class="o"><span>開課後，未達 1/2</span><b>退 30%</b></li><li class="r"><span>已超過 1/2</span><b>不退費</b></li></ol></div>
+<p class="tip"><b>2026/12/27 以前報名、已同意轉換成點數制</b>：照方案轉換同意書第七條計算。<br>新規定：每點均價＝實付金額 ÷ 方案點數，贈送的點數不計入；因泥日的原因終止，不扣 20%。<br>原規定：以方案堂數計算比例，開課日是購課後當期的第一週；海外學員退款，會先扣除匯款手續費。</p>
 </div></section>
 
 <section class="pg " id="old-plan" data-ch="5" data-t="維持原方案的同學" data-k="沒有轉換 舊方案 補課影片"><div class="in">
 <h2>維持原方案的同學</h2>
-<p class="sub">沒有轉換成點數制，照原本的規則<b>上到原到期日</b>。</p><div class="cards " style="--n:3">
+<p class="sub">沒有轉換成點數制，照原本的規則<b>上到原到期日</b>。退費看<a href="#refund">退費規定</a>的「原規定」。</p><div class="cards " style="--n:3">
 <div class="card"><h3>跟點數制相同</h3><p>開放預約的日子、預約和取消時間都一樣。</p></div>
 <div class="card"><h3>沒出席會扣一堂</h3><p>含超過 15 分鐘未上線。也不能再預約同一週的課。</p></div>
 <div class="card"><h3>可以要補課影片</h3><p>沒辦法上課時，私訊 LINE 客服，請小編提供（經其他同學同意授權的上課錄影檔）。</p></div>
 </div>
-</div></section>
-
-<section class="pg mint" id="old-refund" data-ch="5" data-t="原方案怎麼退費？" data-k="退費 舊方案 退錢"><div class="in">
-<h2>原方案怎麼退費？</h2>
-<p class="sub">看課程<b>上到哪裡</b>，以方案堂數（12、24、48 堂）計算比例。</p><div class="cards ref" style="--n:4">
-<div class="card g"><p>未開課前</p><span class="big">100%</span></div>
-<div class="card o"><p>開課後，未達 1/3</p><span class="big">50%</span></div>
-<div class="card o"><p>開課後，未達 1/2</p><span class="big">30%</span></div>
-<div class="card r"><p>已超過 1/2</p><span class="big">不受理</span></div>
-</div><p class="tip">開課日是購課後當期的第一週。海外學員退款，會先扣除匯款手續費。</p>
 </div></section>
 
 <section class="pg " id="certificate" data-ch="5" data-t="怎麼拿完課證書？" data-k="證明 結業 聯絡"><div class="in">
@@ -512,7 +514,7 @@ function list() {
   const hit = index.filter(x => w.every(k => x.text.includes(k)));
   if (w.length) hit.sort((a, b) => w.every(k => b.head.includes(k)) - w.every(k => a.head.includes(k)));
   $('#hits').innerHTML = hit.map(x => `<a href="#${x.p.id}"><span>${CH[x.p.dataset.ch]}</span>${x.p.dataset.t}</a>`).join('') ||
-    '<p>找不到。換個說法試試，或<a style="display:inline;border:0;color:var(--p600)" href="https://lin.ee/ciPkSvH">問 LINE 客服</a>。</p>';
+    '<p>找不到。換個說法試試，或<a style="display:inline;border:0;color:var(--teal)" href="https://lin.ee/ciPkSvH">問 LINE 客服</a>。</p>';
 }
 function open_() { $('#q').value = ''; list(); $('#dlg').showModal(); }
 $('#find').onclick = open_;
