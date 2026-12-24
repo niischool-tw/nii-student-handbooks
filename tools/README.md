@@ -87,7 +87,7 @@ BREAKS = [                        # 停課區間（含頭含尾）
 ## build_gokan_calendar.py — 重排語感練功坊（gokan/）的行事曆
 
 語感沒有固定班別，是「按月預約」：每月 20 號公告下個月班表並開放選課（2026-12-18 起；原本是 15 號 20:00）。
-這支會重寫 `gokan/index.html` 「重要日期」頁（停課日期）和「月曆」頁（12 個月，一次顯示一個月）。
+這支會重寫 `gokan/index.html` 「重要日期」頁（停課日期）和「月曆」頁（12 個月一頁列完）。
 
 ```
 python3 tools/build_gokan_calendar.py
