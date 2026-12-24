@@ -56,15 +56,13 @@ nobr{white-space:nowrap}
 .tip b,.card b{color:var(--ink)}
 .warn{margin-top:18px;border-left:5px solid var(--orange);background:var(--cream);border-radius:0 12px 12px 0;padding:12px 18px}
 .btn{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:8px 22px;border-radius:99px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700}
+.go{font-size:19px;min-height:54px;padding:8px 32px}
 .btn:hover{background:var(--deep)}
 .qr{display:none}
 /* 封面 */
 .cover h1{font-size:clamp(52px,15vw,64px);line-height:1.15;font-weight:700}
 .cover .name{font-size:24px;font-weight:700;color:#2A9E97;margin-top:8px}
 .cover .yr{color:var(--teal);font-weight:600;font-size:18px}
-.talk{margin-top:36px;display:grid;gap:16px;font-size:20px;font-weight:600;line-height:1.5}
-.talk p{position:relative;width:fit-content;max-width:88%;padding:14px 22px;border-radius:22px 22px 22px 4px;background:#C1EEE9;color:var(--ink)}
-.talk p:nth-child(2){justify-self:end;border-radius:22px 22px 4px 22px;background:#FFD98A;color:var(--ink)}
 /* 目錄 */
 .toc .card{padding:16px 18px 10px}
 .toc a{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--line);color:var(--ink);font-weight:500;text-decoration:none;line-height:1.4}
@@ -140,9 +138,7 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
   .ref .big{font-size:2.3rem}
   .no{width:2.6rem;height:2.6rem;font-size:1.3rem;margin-bottom:1rem}
   .tip,.warn{margin-top:1.4rem}
-  .cover .in{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
   .cover h1{font-size:6rem}.cover .name{font-size:2rem}.cover .sub{margin-top:1.6rem}
-  .talk{margin:0;font-size:1.6rem;gap:1.4rem}.talk p{padding:1.1rem 1.8rem}
   .toc .card{padding:1.1rem 1.1rem .5rem}.toc h3{font-size:1.3rem}.toc a{font-size:1rem}.toc .cards{gap:.9rem;margin-top:1.5rem}
   .lq h3{font-size:1.35rem}.lq .card{display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center}
   .qr{display:block;width:10rem;height:10rem;object-fit:contain}
@@ -183,7 +179,6 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 
 <section class="pg cover" id="cover" data-ch="0" data-t="封面"><div class="in">
 <div><p class="yr">泥日教育　2027 年版</p><h1>學生手冊</h1><p class="name">一對一！語感練功坊</p><p class="sub">照上課的順序，一頁講一件事。</p></div>
-<div class="talk" lang="ja" aria-hidden="true"><p>週末は何をしましたか？</p><p>友だちと映画を見ました！</p><p>いいですね。どんな映画？</p></div>
 </div></section>
 
 <section class="pg toc mint" id="contents" data-ch="0" data-t="目錄"><div class="in">
@@ -277,8 +272,9 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 </div></section>
 
 <section class="pg " id="book-class" data-ch="2" data-t="怎麼預約課程？" data-k="約課 選課 報課 時區 時差"><div class="in">
-<h2>怎麼預約課程？</h2>
-<p class="sub">最晚在課程開始前 <b>1 小時</b>完成預約。</p><div class="cards " style="--n:3">
+<div class="ch"><div><h2>怎麼預約課程？</h2>
+<p class="sub">最晚在課程開始前 <b>1 小時</b>完成預約。</p></div>
+<a class="btn go" href="https://nii.school/learning/reservations" target="_blank" rel="noopener">立即預約</a></div><div class="cards " style="--n:3">
 <div class="card"><span class="no">1</span><h3>進入學習中心</h3><p>登入 <a href="https://nii.school/login" target="_blank" rel="noopener">nii.school</a>，點右上角「<a href="https://nii.school/learning" target="_blank" rel="noopener">學習中心</a>」。</p></div>
 <div class="card"><span class="no">2</span><h3>找到預約課程</h3><p>左側選單點「<a href="https://nii.school/learning/reservations" target="_blank" rel="noopener">預約課程</a>」，只勾「語感練功坊」。</p></div>
 <div class="card"><span class="no">3</span><h3>選時段</h3><p>在週曆點想上的時段，確認資訊後點「預約」。出現「預約成功」就完成了。</p></div>
