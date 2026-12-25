@@ -93,7 +93,7 @@ def key_block():
     def short(d, cross):  # 跨年度的兩天都寫年份，其他只寫月日
         return (f'{d.year}/' if cross else '') + f'{d.month}/{d.day}'
     cards = '\n'.join(
-        f'<div class="card r"><h3>{name}停課</h3><span class="big" style="font-size:1.7em">{short(a, a.year != b.year)} – {short(b, a.year != b.year)}</span>'
+        f'<div class="card r"><h3>{name}停課</h3><span class="big" style="font-size:clamp(1em,5.2vw,1.7em)">{short(a, a.year != b.year)} – {short(b, a.year != b.year)}</span>'
         f'<p>週{WD_ZH[a.weekday()]}到週{WD_ZH[b.weekday()]}，{(b - a).days + 1} 天不上課</p></div>'
         for a, b, name in HOLIDAYS)
     return (f'<div class="cards two">\n{cards}\n</div>\n'
