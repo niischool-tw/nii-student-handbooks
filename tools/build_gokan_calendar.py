@@ -44,10 +44,10 @@ CLOSED = '泥日停課'
 # 來源：Drive「課程_日文讀書會_工作時程」→「課程時程表」分頁，標紅色的停課日
 #（Eli 2026-11-17 指定）。端午、中秋、國慶等單日國定假日照常上課。
 HOLIDAYS = [
-    (dt.date(2026, 12, 28), dt.date(2027, 1, 3), '跨年'),
+    (dt.date(2026, 12, 28), dt.date(2027, 1, 3), '2026–2027 跨年'),
     (dt.date(2027, 2, 4), dt.date(2027, 2, 10), '春節'),
     (dt.date(2027, 4, 1), dt.date(2027, 4, 7), '清明'),
-    (dt.date(2027, 12, 27), dt.date(2028, 1, 2), '跨年'),
+    (dt.date(2027, 12, 27), dt.date(2028, 1, 2), '2027–2028 跨年'),
 ]
 # ────────────────────────────────────────────────────────
 
@@ -90,14 +90,14 @@ def fmt(d):
 
 
 def key_block():
-    def short(d):
-        return (f'{d.year}/' if d.year != YEAR else '') + f'{d.month}/{d.day}'
+    def short(d, cross):  # 跨年度的兩天都寫年份，其他只寫月日
+        return (f'{d.year}/' if cross else '') + f'{d.month}/{d.day}'
     cards = '\n'.join(
-        f'<div class="card r"><h3>{name}停課</h3><span class="big" style="font-size:1.7em">{short(a)} – {short(b)}</span>'
+        f'<div class="card r"><h3>{name}停課</h3><span class="big" style="font-size:1.7em">{short(a, a.year != b.year)} – {short(b, a.year != b.year)}</span>'
         f'<p>週{WD_ZH[a.weekday()]}到週{WD_ZH[b.weekday()]}，{(b - a).days + 1} 天不上課</p></div>'
         for a, b, name in HOLIDAYS)
     return (f'<div class="cards two">\n{cards}\n</div>\n'
-            f'<p class="tip">{TIME_SP.strip()}例：1/{SELECT_DAY} 開放 2 月的課。{YEAR} 年 1 月的課是 {fmt(JAN_SELECT)}開放。</p>')
+            f'<p class="tip">{TIME_SP.strip()}例：1/{SELECT_DAY} 開放 2 月的課。{YEAR} 年 1 月的課比較早，{fmt(JAN_SELECT)}就開放了。</p>')
 
 
 def replace(src, tag, body):
