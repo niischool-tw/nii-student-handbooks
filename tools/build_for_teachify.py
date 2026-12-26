@@ -59,9 +59,9 @@ TARGETS = {
                   '144d57a5-1dec-488a-98e3-304c5dca5235'),
     'gokan': ('liangong-2027', 'https://nii.school/liangong-2027/',
               '4fe81c09-1686-4285-9734-b6ca60893dc5'),
-    # 語感「原方案適用版」：網址 Eli 12/26 決定；頁面還沒建立，說「上線」後才建
+    # 語感「原方案版」：給維持原方案的在籍同學，2026-12-26 上線
     'gokan-original': ('liangong-2027-original', 'https://nii.school/liangong-2027-original/',
-                       '（未建立）'),
+                       'e52f0567-cede-42a1-bd09-01350a9b910b'),
 }
 
 # main 上還是舊圖的檔案，先直接包進 HTML；新圖進 main 後從這裡拿掉
