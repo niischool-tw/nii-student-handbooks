@@ -120,6 +120,10 @@ python3 tools/build_for_teachify.py --check
 
 換圖時**必須先讓新圖進 `main`**，只放在功能分支上，線上手冊會抓不到。
 
+## build_walking_s10_calendar.py — 新版型手冊的月曆
+
+`walking-s10/`、`running-s9/`、`flying-s8/` 三本共用。改檔案裡的「學期設定」（日期、停課、每本的上課星期與起始週次）後重跑。
+
 ## 部署到開課快手
 
 頁面都已經建好，日後更新只要重新部署，不用再 create_page。
@@ -127,6 +131,9 @@ python3 tools/build_for_teachify.py --check
 | 班別 | slug | 正式網址 | page_id |
 |---|---|---|---|
 | 起步班 | `walking-s9` | https://nii.school/walking-s9/ | `3715f11b-763b-4997-a92e-945f7be5377d` |
+| 起步班 S10（`walking-s10/`） | `walking-s10` | https://nii.school/walking-s10/ | `a58bc7a0-abdb-45fb-a246-236e55ed3639` |
+| 起跑班 S9（`running-s9/`） | `running-s9` | https://nii.school/running-s9/ | `f5eb9914-3c59-4e4a-8457-45ca9f8aa8ae` |
+| 起飛班 S8（`flying-s8/`） | `flying-s8` | https://nii.school/flying-s8/ | `144d57a5-1dec-488a-98e3-304c5dca5235` |
 | 起跑班 | `running-s8` | https://nii.school/running-s8/ | `4e8f346a-96a3-49f3-ba6e-fc8a33ebb5c2` |
 | 起飛班 | `flying-s7` | https://nii.school/flying-s7/ | `ab131e0f-9730-4458-b485-ee40aa6dce76` |
 | 語感練功坊（`gokan/`） | `liangong-2027` | https://nii.school/liangong-2027/ | `4fe81c09-1686-4285-9734-b6ca60893dc5` |

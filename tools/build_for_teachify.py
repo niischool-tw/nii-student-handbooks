@@ -50,6 +50,12 @@ TARGETS = {
                 '4e8f346a-96a3-49f3-ba6e-fc8a33ebb5c2'),
     'flying': ('flying-s7', 'https://nii.school/flying-s7/',
                'ab131e0f-9730-4458-b485-ee40aa6dce76'),
+    'walking-s10': ('walking-s10', 'https://nii.school/walking-s10/',
+                    'a58bc7a0-abdb-45fb-a246-236e55ed3639'),
+    'running-s9': ('running-s9', 'https://nii.school/running-s9/',
+                   'f5eb9914-3c59-4e4a-8457-45ca9f8aa8ae'),
+    'flying-s8': ('flying-s8', 'https://nii.school/flying-s8/',
+                  '144d57a5-1dec-488a-98e3-304c5dca5235'),
     'gokan': ('liangong-2027', 'https://nii.school/liangong-2027/',
               '4fe81c09-1686-4285-9734-b6ca60893dc5'),
 }
