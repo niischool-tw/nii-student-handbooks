@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 語感練功坊學生手冊（原方案適用版）｜泥日教育</title>
+<title>2027 語感練功坊學生手冊｜泥日教育</title>
 <link rel="icon" type="image/png" href="../gokan/assets/favicon.png">
 <!--
   完整版手冊。電腦：像簡報一次一頁，一頁只講一件事；示範畫面自己佔一頁。手機：整本接成一頁往下滑。
@@ -25,8 +25,6 @@ nobr{white-space:nowrap}
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:auto;padding:4px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .bar img{height:30px;width:auto;display:block}
-.ver{margin:0 auto 0 12px;padding:2px 12px;border-radius:99px;background:var(--mint);color:var(--deep);font-size:14px;font-weight:700;white-space:nowrap}
-.orig .ver{background:var(--orange);color:var(--ink)}
 .find{min-height:44px;padding:0 6px;border:0;background:none;color:var(--teal);font-size:16px;font-weight:700;cursor:pointer}
 .tabs{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr)}
 .tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;font-weight:500;color:var(--soft);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
@@ -63,7 +61,6 @@ nobr{white-space:nowrap}
 .qr{display:none}
 /* 封面 */
 .cover h1{font-size:clamp(38px,11.5vw,56px);line-height:1.2;font-weight:700}
-.cover .for{margin-top:18px;font-size:18px;font-weight:600}
 .cover .name{font-size:24px;font-weight:700;color:#2A9E97;margin-top:8px}
 .cover .yr{color:var(--teal);font-weight:600;font-size:18px}
 /* 目錄 */
@@ -151,7 +148,7 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
   .five .big{font-size:2.7rem}.five .card{padding:1.5rem 1.2rem}
   .no{width:2.6rem;height:2.6rem;font-size:1.3rem;margin-bottom:1rem}
   .tip,.warn{margin-top:1.4rem}
-  .cover h1{font-size:4.6rem}.cover .name{font-size:2.4rem}.cover .for{font-size:1.4rem}.cover .sub{margin-top:1.6rem}
+  .cover h1{font-size:4.6rem}.cover .name{font-size:2.4rem}.cover .sub{margin-top:1.6rem}
   .toc .card{padding:1.1rem 1.1rem .5rem}.toc h3{font-size:1.3rem}.toc a{font-size:1rem}.toc .cards{gap:.9rem;margin-top:1.5rem}
   .lq h3{font-size:1.35rem}.lq .card{display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center}
   .qr{display:block;width:10rem;height:10rem;object-fit:contain}
@@ -194,11 +191,10 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 @media(min-width:1200px){.pg:not(.media){padding-left:120px;padding-right:120px}}
 </style>
 </head>
-<body class="orig">
+<body>
 <script>document.documentElement.className='js'</script>
 <header class="top"><div class="bar">
   <a href="#cover" aria-label="回封面"><img src="../gokan/assets/logo-color.png" alt="泥日教育 Nii School"></a>
-  <b class="ver">原方案適用版</b>
   <nav class="tabs" id="tabs" aria-label="章節"></nav>
   <button class="find" id="find" type="button">找內容</button>
 </div></header>
@@ -206,21 +202,12 @@ dialog::backdrop{background:rgba(30,58,60,.45)}
 <main id="book">
 
 <section class="pg cover" id="cover" data-ch="0" data-t="封面"><div class="in">
-<div><p class="yr">泥日教育　一對一！語感練功坊</p><h1>2027 語感練功坊<br>學生手冊</h1><p class="name">（原方案適用版）</p><p class="for">適用對象：2026/12/27 以前報名，<br>維持原方案的在籍同學</p></div>
+<div><p class="yr">泥日教育　一對一！語感練功坊</p><h1>2027 語感練功坊<br>學生手冊</h1></div>
 </div></section>
 
 <section class="pg toc mint" id="contents" data-ch="0" data-t="目錄"><div class="in">
 <h2>你想看哪一段？</h2>
 <div class="cards" id="toc" style="--n:5"></div>
-</div></section>
-
-<section class="pg " id="who" data-ch="0" data-t="這份手冊適合誰？" data-k="適用對象 原方案 舊方案 維持 回簽 同意書 續報 1/27 2/1"><div class="in">
-<h2>這份手冊適合誰？</h2>
-<p class="sub">給 2026/12/27 以前報名、<b>照原方案上課</b>的在籍同學。</p><div class="cards " style="--n:3">
-<div class="card"><h3>維持原方案的同學</h3><p>選擇維持原方案，或在 <b>2027/1/27（三）23:59 前</b>沒有回簽同意書的同學，照這份手冊上課到原到期日。</p></div>
-<div class="card"><h3>已回簽同意轉換的同學</h3><p><b>2027/2/1（一）前</b>仍照這份手冊上課。2/1 起，請改看新制版手冊。</p></div>
-<div class="card"><h3>之後續報的同學</h3><p>2026/12/28 起續報的方案適用新制，請看新制版手冊。原方案的權益不受影響。</p></div>
-</div><p class="tip">不確定自己適用哪一版，請問 <a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">LINE 客服</a>。</p>
 </div></section>
 
 <section class="pg " id="week" data-ch="0" data-t="學習流程" data-k="一堂課的流程 課程包含什麼 循環 每週 約課 訂課 預習 影片 泥師父 AI 錄影 回放 複習 評語 回饋"><div class="in">
