@@ -14,7 +14,7 @@
 ------
     python3 tools/build_gokan_calendar.py
 
-會改寫 gokan/index.html 裡兩段標記之間的內容：
+會改寫 gokan/ 和 gokan-original/ 兩份 index.html 裡兩段標記之間的內容：
     <!-- GOKAN-CAL:START --> ... <!-- GOKAN-CAL:END -->        全年月曆（12 個月一頁列完）
     <!-- GOKAN-KEY:START --> ... <!-- GOKAN-KEY:END -->        「重要日期」頁的停課日期
 跑幾次結果都一樣，不會疊加。跑完會印出每個選課日與停課，並自動驗證。
@@ -29,7 +29,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / 'gokan' / 'index.html'
+# 兩個版本共用同一份年度設定：自由週新制版、原方案適用版
+HTMLS = [ROOT / 'gokan' / 'index.html', ROOT / 'gokan-original' / 'index.html']
 
 # ── 年度設定 ────────────────────────────────────────────
 YEAR = 2027
@@ -123,11 +124,13 @@ def verify(src):
 
 def main():
     sel = select_days()
-    src = HTML.read_text(encoding='utf-8')
     months = '<div class="year">\n' + '\n'.join(mini_month(m) for m in range(1, 13)) + '\n</div>'
-    src = replace(src, 'GOKAN-CAL', months)
-    src = replace(src, 'GOKAN-KEY', key_block())
-    HTML.write_text(src, encoding='utf-8')
+    errs = []
+    for html in HTMLS:
+        src = replace(html.read_text(encoding='utf-8'), 'GOKAN-CAL', months)
+        src = replace(src, 'GOKAN-KEY', key_block())
+        html.write_text(src, encoding='utf-8')
+        errs += [f'{html.parent.name}：{e}' for e in verify(src)]
 
     print(f'{YEAR} 語感練功坊行事曆｜每月 {SELECT_DAY} 號{TIME_SP}公告班表並開放下個月選課')
     for d in sel:
@@ -135,7 +138,6 @@ def main():
         print(f'  選課　{d}（{WD_ZH[d.weekday()]}）→ {next_month(d)} 月{warn}')
     for a, b, name in HOLIDAYS:
         print(f'  停課　{name}　{a} – {b}')
-    errs = verify(src)
     if errs:
         print('\n'.join('❌ ' + e for e in errs))
         sys.exit(1)

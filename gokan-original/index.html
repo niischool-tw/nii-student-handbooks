@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 語感練功坊學生手冊（原方案適用版）｜泥日教育</title>
+<link rel="icon" type="image/png" href="../gokan/assets/favicon.png">
+<!--
+  完整版手冊。電腦：像簡報一次一頁，一頁只講一件事；示範畫面自己佔一頁。手機：整本接成一頁往下滑。
+  加一頁：複製一個 <section class="pg">，給 id、data-ch（0～5），目錄、頁碼、搜尋會自動更新。
+  月曆由 tools/build_gokan_calendar.py 產生，不要手改 GOKAN-CAL／GOKAN-KEY 兩段。
+-->
+<style>
+:root{--teal:#1A7872;--deep:#125C57;--mint:#E8F9F8;--aqua:#75DAD4;--orange:#FFBE50;--otext:#A86C05;--sun:#FFBE50;--cream:#FFF5DC;--ink:#1E3A3C;--soft:#4A7475;--line:#D9ECEA;--red:#C53030;--top:98px}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+[hidden]{display:none!important}
+nobr{white-space:nowrap}
+/* 頁首 */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;padding:4px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bar img{height:30px;width:auto;display:block}
+.ver{margin:0 auto 0 12px;padding:2px 12px;border-radius:99px;background:var(--mint);color:var(--deep);font-size:14px;font-weight:700;white-space:nowrap}
+.orig .ver{background:var(--orange);color:var(--ink)}
+.find{min-height:44px;padding:0 6px;border:0;background:none;color:var(--teal);font-size:16px;font-weight:700;cursor:pointer}
+.tabs{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;font-weight:500;color:var(--soft);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--teal);font-weight:700;border-color:var(--teal)}
+/* 一頁 */
+.pg{scroll-margin-top:var(--top);padding:44px 20px 48px}
+.in{width:100%;max-width:1200px;margin:auto}
+.mint{background:linear-gradient(135deg,#DDF4F2,#EAF8F7)}.cream{background:linear-gradient(135deg,#FFF3D6,#FFFAEE)}
+.dark{background:linear-gradient(135deg,#CCE9E7,#DBF0EE)}
+.cover{background:radial-gradient(circle at 8% 10%,rgba(117,218,212,.34),transparent 42%),radial-gradient(circle at 95% 95%,rgba(255,190,80,.26),transparent 40%),#F5FAFA}
+.pg h2{font-size:clamp(29px,7.6vw,34px);line-height:1.3;font-weight:600;letter-spacing:.01em;text-wrap:balance}
+.sub{margin-top:10px;font-size:19px;line-height:1.6;color:var(--soft);font-weight:500}
+.sub b{color:var(--teal);font-weight:700}
+/* 卡片 */
+.cards{display:grid;gap:14px;margin-top:28px}
+.card{--c:#2A9E97;--t:var(--teal);background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:22px 22px 24px;color:var(--ink)}
+.card:nth-child(2),.o{--c:var(--orange);--t:var(--otext)}
+.card:nth-child(3){--c:var(--aqua);--t:var(--teal)}
+.card.g{--c:#2A9E97;--t:var(--teal)}.card.r{--c:#F5756E;--t:var(--red)}
+.card.o{--c:var(--orange);--t:var(--otext)}
+.card h3{font-size:22px;line-height:1.4;font-weight:600}
+.card p,.card li{color:var(--soft);margin-top:6px}
+.card li{padding-left:18px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.big{display:block;font-size:44px;line-height:1.15;font-weight:700;color:var(--t);margin-bottom:6px;white-space:nowrap}
+.big small{font-size:.5em;font-weight:600;margin-left:3px}
+.no{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-size:20px;font-weight:700;margin-bottom:12px}
+.tip{margin-top:18px;color:var(--soft)}
+.tip b,.card b{color:var(--ink)}
+.warn{margin-top:18px;border-left:5px solid var(--orange);background:var(--cream);border-radius:0 12px 12px 0;padding:12px 18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:8px 22px;border-radius:99px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700}
+.go{font-size:19px;min-height:54px;padding:8px 32px}
+.btn:hover{background:var(--deep)}
+.qr{display:none}
+/* 封面 */
+.cover h1{font-size:clamp(38px,11.5vw,56px);line-height:1.2;font-weight:700}
+.cover .for{margin-top:18px;font-size:18px;font-weight:600}
+.cover .name{font-size:24px;font-weight:700;color:#2A9E97;margin-top:8px}
+.cover .yr{color:var(--teal);font-weight:600;font-size:18px}
+/* 目錄 */
+.toc .card{padding:16px 18px 10px}
+.toc a{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--line);color:var(--ink);font-weight:500;text-decoration:none;line-height:1.4}
+.toc h3{padding-bottom:8px;color:var(--t)}
+.toc a:hover{color:var(--teal)}
+/* 示範畫面：整頁都給畫面 */
+.media h2{font-size:24px}
+.media{padding:32px 0 36px}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px 14px}
+.zoomin{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--teal);border-radius:99px;background:#fff;color:var(--teal);font-size:16px;font-weight:600;cursor:pointer}
+.media video,.media img{display:block;width:100%;height:auto;background:#fff}
+/* 時間軸 */
+.time{margin-top:30px;display:grid;gap:10px}
+.time>div{border-radius:16px;padding:20px 22px;background:var(--mint);border-left:6px solid var(--teal)}
+.time>.no2{background:#FEF0F0;border-color:var(--red)}
+.time b{display:block;font-size:24px;line-height:1.4;color:var(--teal);font-weight:700}
+.time .no2 b{color:var(--red)}
+.time span{color:var(--soft);font-weight:600}
+/* 換算例子 */
+.ex{display:grid;gap:10px;margin-top:14px}
+.ex li{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 18px;color:var(--soft)}
+.ex b{color:var(--ink)}
+/* 退費時間軸：手機直的、電腦橫的 */
+.rule{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:#fff;padding:20px 20px 22px}
+.rule h3{font-size:22px;line-height:1.4;font-weight:700;color:var(--teal)}
+.rh p{color:var(--ink);font-weight:600}
+.tl{display:grid;margin-top:16px}
+.tl li{--c:#2A9E97;--t:var(--teal);position:relative;padding:0 0 18px 30px;line-height:1.5;color:var(--soft)}
+.tl .o{--c:var(--orange);--t:var(--otext)}.tl .r{--c:#F5756E;--t:var(--red)}
+.tl li::before{content:"";position:absolute;z-index:1;left:0;top:4px;width:17px;height:17px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tl li::after{content:"";position:absolute;left:7px;top:8px;bottom:-4px;width:3px;background:var(--c)}
+.tl li:last-child{padding-bottom:0}.tl li:last-child::after{display:none}
+.tl span{display:block;color:var(--ink);font-weight:600}
+.tl b{display:block;font-size:25px;line-height:1.35;color:var(--t)}
+.eg{margin-top:16px;background:var(--cream);border-radius:10px;padding:8px 16px;color:var(--ink)}
+/* 月曆：12 個月一頁列完 */
+.year{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:20px}
+.mo h3{font-size:18px;font-weight:700;line-height:1.4;color:var(--teal);margin-bottom:4px}
+.mo div{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;line-height:24px}
+.mo i{font-style:normal;color:var(--soft)}
+.off{background:#FDE3E3;color:var(--red);font-weight:700}
+.sel{background:var(--sun);color:var(--ink);font-weight:800;border-radius:6px}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-weight:600}
+.key span{display:inline-block;width:30px;line-height:26px;text-align:center;margin-right:8px;font-size:14px}
+/* 確認清單 */
+.check{display:grid;gap:10px;margin-top:26px}
+.check label{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:500;line-height:1.5}
+.check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--teal)}
+.check label:has(:checked){background:var(--mint);border-color:var(--teal)}
+/* 找內容 */
+dialog{width:min(620px,calc(100% - 32px));max-height:min(700px,86dvh);margin:auto;padding:0;border:0;border-radius:18px;color:inherit;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(30,58,60,.45)}
+.dh{display:flex;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.dh input{flex:1;min-width:0;height:48px;padding:0 14px;border:2px solid var(--teal);border-radius:12px}
+.dh input::placeholder{color:#56797A}
+.dh button{min-width:60px;border:0;background:none;color:var(--teal);font-weight:700;cursor:pointer}
+#hits{overflow:auto;padding:0 18px 12px}
+#hits a{display:flex;align-items:center;gap:14px;min-height:48px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+#hits span{flex:none;width:70px;color:var(--soft);font-size:15px}
+#hits p{padding:18px 0}
+.foot{display:none}
+@media(min-width:640px){.cards.two,.check{grid-template-columns:1fr 1fr}}
+/* 電腦：一次一頁，大小跟著螢幕高度走 */
+@media(min-width:960px){
+  html{font-size:clamp(16px,2.3vh,20px)}
+  .js,.js body{height:100%}
+  .js body{display:flex;flex-direction:column;overflow:hidden;font-size:1.1rem}
+  .bar{max-width:none;flex-wrap:nowrap;padding:0 60px;min-height:54px}
+  .tabs{order:0;width:auto;grid-template-columns:repeat(5,auto)}
+  .tabs a{min-height:54px;padding:0 18px;font-size:16px}
+  #book{flex:1;overflow:auto;min-height:0}
+  .pg{padding:1.6rem 40px;min-height:100%}
+  .in{max-width:none}
+  .js .pg{display:none}.js .pg.on{display:flex;align-items:center}
+  .pg h2{font-size:2.8rem}
+  .sub{font-size:1.4rem;margin-top:.5rem}
+  .cards{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1.2rem;margin-top:2rem}
+  .cards.two{--n:2}
+  .card{padding:1.6rem 1.6rem 1.7rem}
+  .card h3{font-size:1.5rem}
+  .big{font-size:3.3rem}
+  .five .big{font-size:2.7rem}.five .card{padding:1.5rem 1.2rem}
+  .no{width:2.6rem;height:2.6rem;font-size:1.3rem;margin-bottom:1rem}
+  .tip,.warn{margin-top:1.4rem}
+  .cover h1{font-size:4.6rem}.cover .name{font-size:2.4rem}.cover .for{font-size:1.4rem}.cover .sub{margin-top:1.6rem}
+  .toc .card{padding:1.1rem 1.1rem .5rem}.toc h3{font-size:1.3rem}.toc a{font-size:1rem}.toc .cards{gap:.9rem;margin-top:1.5rem}
+  .lq h3{font-size:1.35rem}.lq .card{display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center}
+  .qr{display:block;width:10rem;height:10rem;object-fit:contain}
+  .media{padding:.8rem 24px 1rem}
+  .media .in{max-width:none;width:fit-content}
+  .media h2{font-size:1.5rem}.mh{padding:0 0 .7rem}
+  .media video,.media img{width:auto;height:auto;max-width:min(100%,1500px);max-height:calc(100dvh - 108px - 5.4rem);border-radius:14px;margin:auto}
+  .media video{width:min(calc(100vw - 48px),1500px,calc((100dvh - 108px - 5.4rem)*var(--r)))}
+  .time{grid-template-columns:3fr 2fr;gap:0;margin-top:2rem}
+  .time>div{border-left:0;border-radius:18px 0 0 18px;padding:2rem}
+  .time>.no2{border-radius:0 18px 18px 0;border-left:5px solid var(--red)}
+  .time b{font-size:2rem}
+  .ch{display:flex;justify-content:space-between;align-items:flex-end}.key{margin:0;font-size:1.05rem}
+  .year{grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:1rem}
+  #calendar{padding-top:1rem;padding-bottom:1rem}
+  .mo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.55rem .7rem .5rem}
+  .mo h3{font-size:1.15rem}.mo div{font-size:.84rem;line-height:1.42rem}
+  .check{gap:.9rem}.check label{min-height:4rem;font-size:1.15rem}
+  .foot{display:block;border-top:1px solid var(--line);background:#fff}
+  .foot>div{height:53px;padding:0 60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;font-size:16px}
+  .foot button{min-height:44px;border:0;background:none;color:var(--teal);font-weight:600;cursor:pointer;justify-self:start;padding:0}
+  .foot #next{justify-self:end}
+  .foot button:disabled{visibility:hidden}
+  .find{padding:0}
+  .ex{grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .rule{display:grid;grid-template-columns:11.5rem 1fr;gap:0 1.6rem;padding:1.1rem 1.6rem;margin-top:.9rem}
+  .rule h3{font-size:1.5rem}.rh p{margin-top:.2rem;font-size:1rem;line-height:1.5}
+  .tl{grid-template-columns:repeat(4,1fr);margin-top:.3rem}
+  .tl li{padding:1.4rem 1rem 0 0;font-size:1rem}
+  .tl li::before{left:0;top:0}
+  .tl li::after{left:0;right:0;top:7px;bottom:auto;width:auto;height:3px}
+  .tl li:last-child::after{display:block}
+  .tl b{font-size:1.5rem}
+  .rule .eg{grid-column:1/-1;margin-top:.8rem;padding:.35rem 1rem}
+  #refund{padding-top:.7rem;padding-bottom:.7rem}#refund .ch{justify-content:flex-start;align-items:baseline;gap:1.6rem}#refund .sub{margin:0}
+  #refund .tip{margin-top:.3rem;font-size:.95rem;line-height:1.42}
+  #cancel .time,#late .time{margin-top:1.4rem}#cancel .time>div,#late .time>div{padding:1.4rem 2rem}
+  #cancel .cards,#late .cards{margin-top:1.2rem}#late .tip{margin-top:1rem}
+}
+@media(min-width:1200px){.pg:not(.media){padding-left:120px;padding-right:120px}}
+</style>
+</head>
+<body class="orig">
+<script>document.documentElement.className='js'</script>
+<header class="top"><div class="bar">
+  <a href="#cover" aria-label="回封面"><img src="../gokan/assets/logo-color.png" alt="泥日教育 Nii School"></a>
+  <b class="ver">原方案適用版</b>
+  <nav class="tabs" id="tabs" aria-label="章節"></nav>
+  <button class="find" id="find" type="button">找內容</button>
+</div></header>
+
+<main id="book">
+
+<section class="pg cover" id="cover" data-ch="0" data-t="封面"><div class="in">
+<div><p class="yr">泥日教育　一對一！語感練功坊</p><h1>2027 語感練功坊<br>學生手冊</h1><p class="name">（原方案適用版）</p><p class="for">適用對象：2026/12/27 以前報名，<br>維持原方案的在籍同學</p></div>
+</div></section>
+
+<section class="pg toc mint" id="contents" data-ch="0" data-t="目錄"><div class="in">
+<h2>你想看哪一段？</h2>
+<div class="cards" id="toc" style="--n:5"></div>
+</div></section>
+
+<section class="pg " id="who" data-ch="0" data-t="這份手冊適合誰？" data-k="適用對象 原方案 舊方案 維持 回簽 同意書 續報 1/27 2/1"><div class="in">
+<h2>這份手冊適合誰？</h2>
+<p class="sub">給 2026/12/27 以前報名、<b>照原方案上課</b>的在籍同學。</p><div class="cards " style="--n:3">
+<div class="card"><h3>維持原方案的同學</h3><p>選擇維持原方案，或在 <b>2027/1/27（三）23:59 前</b>沒有回簽同意書的同學，照這份手冊上課到原到期日。</p></div>
+<div class="card"><h3>已回簽同意轉換的同學</h3><p><b>2027/2/1（一）前</b>仍照這份手冊上課。2/1 起，請改看新制版手冊。</p></div>
+<div class="card"><h3>之後續報的同學</h3><p>2026/12/28 起續報的方案適用新制，請看新制版手冊。原方案的權益不受影響。</p></div>
+</div><p class="tip">不確定自己適用哪一版，請問 <a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">LINE 客服</a>。</p>
+</div></section>
+
+<section class="pg " id="week" data-ch="0" data-t="學習流程" data-k="一堂課的流程 課程包含什麼 循環 每週 約課 訂課 預習 影片 泥師父 AI 錄影 回放 複習 評語 回饋"><div class="in">
+<h2>學習流程</h2>
+<p class="sub">每週 1 堂 <b>50 分鐘</b>的口說課。</p><div class="cards five" style="--n:5">
+<div class="card"><span class="no">1</span><h3>約課</h3><p>每月 20 號，開放下個月選課。最晚課前 1 小時約好。</p><a class="btn" href="https://nii.school/learning/reservations" target="_blank" rel="noopener">立即預約</a></div>
+<div class="card"><span class="no">2</span><h3>觀看預習影片</h3><p>每週一則專項練習影片，掌握當週練習重點。每週五 10:00 公開下一週的影片。</p></div>
+<div class="card"><span class="no">3</span><h3>課前預習 AI 小工具「備課泥師父」</h3><p>跟備課泥師父預習單字，以及主題相關內容。</p></div>
+<div class="card"><span class="no">4</span><h3>口說課</h3><p>和日籍老師一對一，全日文主題對話。</p></div>
+<div class="card"><span class="no">5</span><h3>課程錄影、課後評語</h3><p>看錄影複習，也看老師給你的學習補充和建議。</p></div>
+</div>
+</div></section>
+
+<section class="pg cream" id="five" data-ch="0" data-t="約課和上課的 5 個重點" data-k="重點 規則 數字"><div class="in">
+<h2>約課和上課的 5 個重點</h2>
+<p class="sub">照<b>約課到課後</b>的順序看。</p><div class="cards five" style="--n:5">
+<div class="card"><h3>開放選課</h3><span class="big">20<small>號</small></span><p>每月 20 號，開放下個月的課</p></div>
+<div class="card"><h3>每週上課</h3><span class="big">1<small>堂</small></span><p>每週最多預約 1 堂</p></div>
+<div class="card"><h3>預約和取消</h3><span class="big">1<small>小時</small></span><p>最晚在課前 1 小時完成</p></div>
+<div class="card"><h3>遲到</h3><span class="big">15<small>分鐘</small></span><p>超過 15 分鐘沒進教室，算缺席</p></div>
+<div class="card"><h3>下載錄影</h3><span class="big">8<small>天</small></span><p>上課後 8 天內下載</p></div>
+</div>
+</div></section>
+
+<section class="pg " id="line" data-ch="1" data-t="加入 LINE 客服和學員社群" data-k="聯絡 客服 群組 社群 電話"><div class="in">
+<h2>加入 LINE</h2>
+<p class="sub">課程聯繫和預約問題，都透過 <b>LINE 客服</b>處理。</p><div class="cards lq" style="--n:2">
+<div class="card"><div><h3>LINE 客服（請先加入）</h3><p>加入後，請留言<b>泥日註冊姓名與信箱</b>。</p><p>週一到週五 09:00–21:00，週六日公休</p><p>LINE ID：@918ayfrj</p><a class="btn" href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">加入客服</a></div><img class="qr" src="../gokan/assets/qr-line.png" alt="LINE 客服 QR code"></div>
+<div class="card"><div><h3>學員社群（自由參加）</h3><p>課程通知、補充教材、日文交流，還有不定期的線下聚會與講座（日本求職、留學）。</p><p>不加入也沒關係，課程相關事項都會另外通知。</p><a class="btn" href="https://line.me/ti/g2/DdxpBOxr1Ka4fAiWb-czfxDJFu-DHE2AW6eN7Q" target="_blank" rel="noopener">加入社群</a></div><img class="qr" src="../gokan/assets/qr-social.jpg" alt="泥日學員社群 QR code"></div>
+</div>
+</div></section>
+
+<section class="pg " id="zoom" data-ch="1" data-t="設定 Zoom" data-k="聲音 麥克風 鏡頭 耳機 設備 聽不到"><div class="in">
+<h2>設定 Zoom</h2>
+<p class="sub">上課前先測好聲音和鏡頭。<b>沒有 Zoom 帳號也能上課</b>。</p><div class="cards " style="--n:3">
+<div class="card"><span class="no">1</span><h3>打開設定</h3><p>開啟 Zoom，點右上角帳號頭像，選「設定」。</p></div>
+<div class="card"><span class="no">2</span><h3>測試音訊</h3><p>確認喇叭聽得清楚、麥克風收得到。建議使用有線耳機。</p></div>
+<div class="card"><span class="no">3</span><h3>確認視訊</h3><p>確認鏡頭畫面順暢。強烈建議上課時打開鏡頭，讓老師即時了解你的反應。</p></div>
+</div><p class="warn">第一次點進上課連結時，記得選「<b>使用電腦音訊加入</b>」，才聽得到聲音。</p>
+</div></section>
+
+<section class="pg media dark" id="zoom-demo" data-ch="1" data-t="示範：設定 Zoom" data-sub><div class="in">
+<div class="mh"><h2>示範：設定 Zoom</h2><button class="zoomin" type="button">全螢幕看</button></div>
+<video style="--r:1.8391" muted loop playsinline controls preload="metadata" aria-label="Zoom 設定操作示範"><source src="../gokan/assets/zoom-setup.mp4" type="video/mp4"></video>
+</div></section>
+
+<section class="pg cream" id="check" data-ch="1" data-t="上課前確認清單" data-k="準備 第一次"><div class="in">
+<h2>上課前確認清單</h2>
+<p class="sub">做完一項勾一項，<b>下次打開還會記得</b>。</p><ul class="check"><li><label><input type="checkbox">加入 LINE 客服，留言註冊姓名和信箱</label></li><li><label><input type="checkbox">在電腦、手機或平板裝好 Zoom（建議）</label></li><li><label><input type="checkbox">完成 Zoom 喇叭和麥克風測試</label></li><li><label><input type="checkbox">準備好視訊鏡頭（建議開鏡頭上課）</label></li><li><label><input type="checkbox">確認預約頁面是你所在地的時間</label></li><li><label><input type="checkbox">完成本週口說課預約</label></li><li><label><input type="checkbox">看過預習影片，用「備課泥師父」預習（建議）</label></li><li><label><input type="checkbox">加入泥日學員社群（自由參加）</label></li></ul>
+</div></section>
+
+<section class="pg " id="plan" data-ch="2" data-t="原方案怎麼上課？" data-k="到期 期限 上課期間 方案 效期 剩餘堂數 查詢 季方案 半年方案 年方案"><div class="in">
+<h2>原方案怎麼上課？</h2>
+<p class="sub"><b>每週可以預約 1 堂</b>，照原方案上到原到期日。</p><div class="cards " style="--n:3">
+<div class="card"><h3>季方案</h3><span class="big">12<small>堂</small></span><p>上課期間 <b>12 週</b></p></div>
+<div class="card"><h3>半年方案</h3><span class="big">24<small>堂</small></span><p>上課期間 <b>24 週</b></p></div>
+<div class="card"><h3>年方案</h3><span class="big">48<small>堂</small></span><p>上課期間 <b>48 週</b></p></div>
+</div><p class="tip">沒有預約的那一週，也算在上課期間內，到期日不會往後延。可以請小編提供<a href="#makeup">補課影片</a>。<br>泥日每年公告之停課週不計入上課期間，到期日自動順延。<br><b>查剩餘堂數和到期日</b>：透過官方 LINE、學習中心後台，或聯繫客服／小編查詢。</p>
+</div></section>
+
+
+
+<section class="pg " id="book-class" data-ch="2" data-t="怎麼預約課程？" data-k="約課 選課 報課 時區 時差"><div class="in">
+<div class="ch"><div><h2>怎麼預約課程？</h2>
+<p class="sub">最晚在課程開始前 <b>1 小時</b>完成預約。</p></div>
+<a class="btn go" href="https://nii.school/learning/reservations" target="_blank" rel="noopener">立即預約</a></div><div class="cards " style="--n:3">
+<div class="card"><span class="no">1</span><h3>進入學習中心</h3><p>登入 <a href="https://nii.school/login" target="_blank" rel="noopener">nii.school</a>，點右上角「<a href="https://nii.school/learning" target="_blank" rel="noopener">學習中心</a>」。</p></div>
+<div class="card"><span class="no">2</span><h3>找到預約課程</h3><p>左側選單點「<a href="https://nii.school/learning/reservations" target="_blank" rel="noopener">預約課程</a>」，先取消「全選」，再勾「1對1・日文語感練功坊」。</p></div>
+<div class="card"><span class="no">3</span><h3>選時段</h3><p>在週曆點想上的時段，確認資訊後點「預約」。出現「預約成功」就完成了。</p></div>
+</div><p class="warn">網頁顯示的是<b>你所在地的時間</b>，不一定是台灣時間（GMT+8）。人在其他時區，請確認好再約。</p><p class="tip">例：週六 19:00 的課，最晚週六 18:00 前預約。時段以當下空位為準，不保證特定老師或時段。</p>
+</div></section>
+
+<section class="pg media dark" id="book-demo" data-ch="2" data-t="示範：預約課程" data-sub><div class="in">
+<div class="mh"><h2>示範：預約課程</h2><button class="zoomin" type="button">全螢幕看</button></div>
+<video style="--r:2.2139" muted loop playsinline controls preload="metadata" aria-label="預約課程操作示範"><source src="../gokan/assets/registration-gokan.mp4" type="video/mp4"></video>
+</div></section>
+
+<section class="pg cream" id="dates" data-ch="2" data-t="2027 年重要日期" data-k="停課 休假 放假 過年 春節 清明 跨年 選課日 開放日 班表"><div class="in">
+<h2>2027 年重要日期</h2>
+<p class="sub">每月 <b>20 號</b>，開放下個月選課。</p>
+<!-- GOKAN-KEY:START -->
+<div class="cards two">
+<div class="card r"><h3>2026–2027 跨年停課</h3><span class="big" style="font-size:clamp(1em,5.2vw,1.7em)">2026/12/28 – 2027/1/3</span><p>週一到週日，7 天不上課</p></div>
+<div class="card r"><h3>春節停課</h3><span class="big" style="font-size:clamp(1em,5.2vw,1.7em)">2/4 – 2/10</span><p>週四到週三，7 天不上課</p></div>
+<div class="card r"><h3>清明停課</h3><span class="big" style="font-size:clamp(1em,5.2vw,1.7em)">4/1 – 4/7</span><p>週四到週三，7 天不上課</p></div>
+<div class="card r"><h3>2027–2028 跨年停課</h3><span class="big" style="font-size:clamp(1em,5.2vw,1.7em)">2027/12/27 – 2028/1/2</span><p>週一到週日，7 天不上課</p></div>
+</div>
+<p class="tip">例：1/20 開放 2 月的課。2027 年 1 月的課比較早，2026/12/21（一）就開放了。</p>
+<!-- GOKAN-KEY:END -->
+
+</div></section>
+
+<section class="pg mint" id="calendar" data-ch="2" data-t="2027 年月曆" data-k="月曆 日曆 行事曆 停課 休假 放假 班表"><div class="in">
+<div class="ch"><div><h2>2027 年月曆</h2><p class="sub">每週五 <b>10:00</b> 公開下一週的預習影片。</p></div>
+<ul class="key"><li><span class="sel">20</span>開放下個月選課</li><li><span class="off">日</span>泥日停課</li></ul></div>
+<!-- GOKAN-CAL:START -->
+<div class="year">
+<section class="mo"><h3>1 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span class="off" style="grid-column:5">1</span><span class="off">2</span><span class="off">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></section>
+<section class="mo"><h3>2 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:1">1</span><span>2</span><span>3</span><span class="off">4</span><span class="off">5</span><span class="off">6</span><span class="off">7</span><span class="off">8</span><span class="off">9</span><span class="off">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div></section>
+<section class="mo"><h3>3 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:1">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></section>
+<section class="mo"><h3>4 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span class="off" style="grid-column:4">1</span><span class="off">2</span><span class="off">3</span><span class="off">4</span><span class="off">5</span><span class="off">6</span><span class="off">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></section>
+<section class="mo"><h3>5 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:6">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></section>
+<section class="mo"><h3>6 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:2">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></section>
+<section class="mo"><h3>7 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:4">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></section>
+<section class="mo"><h3>8 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:7">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></section>
+<section class="mo"><h3>9 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:3">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></section>
+<section class="mo"><h3>10 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:5">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></section>
+<section class="mo"><h3>11 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:1">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></section>
+<section class="mo"><h3>12 月</h3><div><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i><i>日</i><span style="grid-column:3">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="sel">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span class="off">27</span><span class="off">28</span><span class="off">29</span><span class="off">30</span><span class="off">31</span></div></section>
+</div>
+<!-- GOKAN-CAL:END -->
+</div></section>
+
+<section class="pg " id="cancel" data-ch="2" data-t="怎麼取消或更改預約？" data-k="請假 改時間 改期 換時間"><div class="in">
+<h2>怎麼取消或更改預約？</h2>
+<p class="sub">看<b>距離你那堂課開始</b>還有多久。每堂課的期限都不一樣。</p><div class="time"><div><span>距離上課 1 小時以上</span><b>可以取消，不扣堂</b></div><div class="no2"><span>距離上課不到 1 小時</span><b>不能取消或更改，扣 1 堂</b></div></div><ul class="ex"><li><b>10:00</b> 的課，最晚 <b>9:00</b> 取消</li><li><b>15:00</b> 的課，最晚 <b>14:00</b> 取消</li><li><b>20:00</b> 的課，最晚 <b>19:00</b> 取消</li></ul><div class="cards " style="--n:2">
+<div class="card"><h3>想改時間</h3><p>先取消，再重新預約。同一週或之後的週都可以，看當時還有哪些空位。</p></div>
+<div class="card"><h3>這週不方便上課</h3><p>不用預約就好，可以請小編提供<a href="#makeup">補課影片</a>。那一週也算在上課期間內，到期日不會往後延。</p></div>
+</div>
+</div></section>
+
+<section class="pg cream" id="makeup" data-ch="2" data-t="沒辦法上課，怎麼補課？" data-k="補課影片 補課 請假 缺課 缺席 沒空 錄影"><div class="in">
+<h2>沒辦法上課，怎麼補課？</h2>
+<p class="sub">請假或缺課，都可以跟小編要<b>補課影片</b>。</p><div class="cards " style="--n:3">
+<div class="card"><h3>這週不方便上課</h3><p>不用預約課程就好。已經約了，請在課程開始 1 小時以前自己取消。</p></div>
+<div class="card"><h3>約了課卻缺席</h3><p>開課超過 15 分鐘沒進教室，算缺席，會扣 1 堂。一樣可以要補課影片。</p></div>
+<div class="card"><h3>怎麼拿補課影片</h3><p>私訊 <a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">LINE 客服</a>，說明是哪一週的課，請小編提供。</p></div>
+</div><p class="tip">補課影片是經其他同學同意授權的上課錄影檔。</p>
+</div></section>
+
+<section class="pg mint" id="preview" data-ch="3" data-t="如何學習？" data-k="預習 預習影片 預告 課前影片 單字 泥師父 備課 AI"><div class="in">
+<h2>如何學習？</h2>
+<p class="sub">上課前，建議先看<b>課前預習影片</b>，再用<b>「備課泥師父」</b>預習。</p><div class="cards " style="--n:2">
+<div class="card"><span class="no">1</span><h3>看課前預習影片</h3><p>先了解這週的主要話題，認識相關的單字和例句。</p></div>
+<div class="card"><span class="no">2</span><h3>用「備課泥師父」預習</h3><p>AI 預習工具，會告訴你這週的主題、建議單字和話題方向。輸入<b>你的上課日期</b>，就會找到那一週的內容。</p></div>
+</div><p class="tip">每週五 <b>10:00</b> 公開下一週的內容。在籍同學每週也可以免費預約<b>一對一解題時間</b>。登入 <a href="https://nii.school/login" target="_blank" rel="noopener">nii.school</a>，到「<a href="https://nii.school/learning" target="_blank" rel="noopener">學習中心</a>」的語感練功坊課程裡看。</p>
+</div></section>
+
+<section class="pg " id="enter" data-ch="3" data-t="怎麼進教室？" data-k="上課連結 會議 信件 找不到"><div class="in">
+<h2>怎麼進教室？</h2>
+<p class="sub">課程開始前 <b>10 分鐘</b>就能進入，兩種方法都可以。</p><div class="cards " style="--n:2">
+<div class="card"><h3>從信件進入</h3><p>課程開始前 10 分鐘，系統會寄【上課連結】到你的註冊信箱，點連結就能進入。</p></div>
+<div class="card"><h3>從官網進入</h3><ul><li>登入 nii.school，到「<a href="https://nii.school/learning" target="_blank" rel="noopener">學習中心</a>」的「<a href="https://nii.school/learning/reservations" target="_blank" rel="noopener">預約課程</a>」</li><li>切到「已預約」分頁，找到這堂課</li><li>課前 10 分鐘「進入會議」按鈕亮起，點擊進入</li></ul></div>
+</div>
+</div></section>
+
+<section class="pg media dark" id="enter-demo" data-ch="3" data-t="示範：從官網進教室" data-sub><div class="in">
+<div class="mh"><h2>示範：從官網進教室</h2><button class="zoomin" type="button">全螢幕看</button></div>
+<img src="../gokan/assets/enter-classroom.png" width="2852" height="874" alt="在「已預約」分頁，點右邊的「進入會議」按鈕">
+</div></section>
+
+<section class="pg " id="late" data-ch="3" data-t="遲到了怎麼辦？" data-k="遲到 缺席 沒出席 no show"><div class="in">
+<h2>遲到了怎麼辦？</h2>
+<p class="sub"><b>15 分鐘內</b>進教室，照常上課。</p><div class="time"><div><span>開課後 15 分鐘內進教室</span><b>照常上課，一樣扣 1 堂</b></div><div class="no2"><span>開課超過 15 分鐘還沒進教室</span><b>算缺席（No Show），扣 1 堂，課程結束</b></div></div><p class="tip">例：10:00 的課，最晚 10:15 進教室；20:00 的課，最晚 20:15 進教室。</p><p class="warn"><b>缺席的那一週</b>，不能再預約同一週的課（用單堂加購堂數約的課除外）。可以請小編提供<a href="#makeup">補課影片</a>。</p>
+</div></section>
+
+<section class="pg mint" id="charge" data-ch="3" data-t="什麼情況會扣堂？" data-k="網路 斷線 老師請假 扣堂 申訴"><div class="in">
+<h2>什麼情況會扣堂？</h2>
+<p class="sub">自己的原因會扣堂，<b>泥日的原因不會</b>。</p><div class="cards " style="--n:2">
+<div class="card r"><h3>會扣 1 堂</h3><ul><li>正常上課，或遲到 15 分鐘內照常上課</li><li>缺席（No Show），或開課超過 15 分鐘還沒進教室</li><li>自己的設備或網路問題，沒辦法上課</li><li>課程開始前 1 小時內才想取消</li></ul></div>
+<div class="card g"><h3>不會扣堂</h3><ul><li>課程開始 1 小時以前自己取消</li><li>泥日臨時停課、老師請假或缺席（No Show）、老師開課超過 15 分鐘才進入教室、泥日的系統出問題（堂數退回，到期日不延長）</li></ul></div>
+</div><p class="tip">對扣堂有疑問，請詢問<a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">官方 LINE 客服</a>，或來信 <a href="mailto:service@nii.school">service@nii.school</a>，並附上截圖或說明。</p>
+</div></section>
+
+<section class="pg " id="recording" data-ch="4" data-t="怎麼下載課程錄影？" data-k="錄影檔 回放 複習"><div class="in">
+<h2>怎麼下載課程錄影？</h2>
+<p class="sub">上課後 <b>8 天內</b>可以下載，過期會自動刪除。</p><div class="cards " style="--n:3">
+<div class="card"><span class="no">1</span><h3>進入預約課程</h3><p>登入 nii.school，到「<a href="https://nii.school/learning" target="_blank" rel="noopener">學習中心</a>」的「<a href="https://nii.school/learning/reservations" target="_blank" rel="noopener">預約課程</a>」。</p></div>
+<div class="card"><span class="no">2</span><h3>切到「已結束」</h3><p>找到要下載的課堂。</p></div>
+<div class="card"><span class="no">3</span><h3>打開連結</h3><p>點右側「評量結果」，再點「錄製檔案連結」。</p></div>
+</div>
+</div></section>
+
+<section class="pg cream" id="feedback" data-ch="4" data-t="課後評語和問卷" data-k="單字例句表 老師評語"><div class="in">
+<h2>課後評語和問卷</h2>
+<p class="sub">填完問卷，就能領取<b>次週課程的單字例句表</b>。</p><div class="cards " style="--n:2">
+<div class="card"><h3>課後評語</h3><p>每次上完課，老師會針對課程內容，給你專屬的學習補充、建議與鼓勵。</p><p>課程結束後，評語也會<b>永久保存</b>。</p></div>
+<div class="card"><h3>課後問卷</h3><p>也歡迎在問卷上分享心得、提供建議。</p><a class="btn" href="https://www.surveycake.com/s/q4xNN" target="_blank" rel="noopener">填寫課後問卷</a></div>
+</div>
+</div></section>
+
+<section class="pg " id="pause" data-ch="5" data-t="有一段時間不能上課怎麼辦？" data-k="保留學籍 暫停 出國 請長假"><div class="in">
+<h2>有一段時間不能上課怎麼辦？</h2>
+<p class="sub">可以申請<b>保留學籍</b>，暫停計算上課期間。</p><div class="cards " style="--n:3">
+<div class="card"><span class="big">2<small>次</small></span><p>每個方案最多 2 次，可以連續申請。</p></div>
+<div class="card"><span class="big">4<small>週</small></span><p>每次保留 4 週。這段期間不能預約課程。</p></div>
+<div class="card"><h3>用 <a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">LINE 客服</a> 申請</h3><p>最晚在開始保留的前一週週日 23:59 前。</p></div>
+</div><p class="tip">例：想從 3/8（一）開始保留，最晚 3/7（日）23:59 前申請。</p>
+</div></section>
+
+<section class="pg mint" id="extra" data-ch="5" data-t="想多上幾堂怎麼辦？" data-k="單堂加購 加購 怎麼約 600 價格 上課內容 練習方向 會話 發音 語彙 文化 作文 敬語 面試 問卷"><div class="in">
+<h2>想多上幾堂怎麼辦？</h2>
+<p class="sub">可以<b>單堂加購</b>，每堂 600 元，不限數量。</p><div class="cards " style="--n:4">
+<div class="card"><h3>誰可以買</h3><p>在籍同學，也就是方案還在上課期間內。保留學籍中也可以先買，保留結束後再約課。</p></div>
+<div class="card"><h3>上什麼</h3><p>日籍老師一對一、50 分鐘。可以選想練的方向：會話、朋友間的說話方式、發音、語彙、文化習慣、作文、敬語、面試。老師會照你的事前問卷準備教材。</p></div>
+<div class="card"><h3>怎麼買</h3><p>先看課程介紹，再線上購買。有問題可以問 <a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">LINE 客服</a>。</p><a class="btn" href="https://nii.school/courses/1on1" target="_blank" rel="noopener">看單堂加購介紹</a></div>
+<div class="card"><h3>怎麼約課</h3><p>先到<a href="https://nii.school/learning/reservations" target="_blank" rel="noopener">預約課程</a>看空的時段，再把 <b>3 個時段和想上的老師</b>傳給 <a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">LINE 客服</a>，小編幫你約<b>隔天或後天</b>的課。</p><p>不算在每週 1 堂的上限裡。</p></div>
+</div><p class="tip">要在方案的上課期間內預約。上課期間快結束時，可以一次約完剩下的堂數，不受隔天或後天的限制。<br>沒用完可以退費，見<a href="#extra-refund">單堂加購怎麼退費？</a></p>
+</div></section>
+
+<section class="pg " id="extra-refund" data-ch="5" data-t="單堂加購怎麼退費？" data-k="加購 退費 退款 退錢 480 沒用完 8 成"><div class="in">
+<h2>單堂加購怎麼退費？</h2>
+<p class="sub">以買 3 堂、付 <b>1,800 元</b>為例。</p><div class="cards " style="--n:4">
+<div class="card"><h3>上課期間內，加購的堂數都還沒用</h3><p><b>全額退費</b></p><p>3 堂都沒用，退 <b>1,800 元</b>。</p></div>
+<div class="card"><h3>第一次用加購堂數後 7 天內</h3><p><b>沒用的堂數全退</b></p><p>用了 1 堂、剩 2 堂，退 <b>1,200 元</b>。</p></div>
+<div class="card"><h3>第一次用加購堂數超過 7 天</h3><p><b>沒用的堂數退 8 成</b></p><p>用了 1 堂、剩 2 堂，退 <b>960 元</b>。</p></div>
+<div class="card"><h3>上課期間結束，還有沒用的堂數</h3><p><b>沒用的堂數退 8 成</b>，每堂 480 元</p><p>剩 2 堂，退 <b>960 元</b>。</p></div>
+</div><p class="tip"><b>年前衝刺套組</b>照套組實付的金額算：3 堂套組每堂 550 元、5 堂套組每堂 500 元。</p>
+</div></section>
+
+<section class="pg " id="refund" data-ch="5" data-t="退費規定" data-k="退費怎麼算 退錢 退課 終止 原方案 舊方案 比例 課程進度"><div class="in">
+<h2>退費規定</h2>
+<p class="sub">照申請時的<b>課程進度</b>計算。</p>
+<div class="rule"><div class="rh"><h3>原方案</h3><p>三種方案都適用</p></div>
+<ol class="tl"><li><span>未開課前</span><b>退 100%</b></li><li class="o"><span>課程進度未滿 1/3</span><b>退 50%</b></li><li class="o"><span>滿 1/3、未滿 1/2</span><b>退 30%</b></li><li class="r"><span>滿 1/2 以上</span><b>不退費</b></li></ol>
+<p class="eg">例：12 堂的方案，第 3 週申請退 50%，第 4 週退 30%，第 6 週起不退費。</p></div>
+<div class="cards two">
+<div class="card"><h3>課程進度怎麼算</h3><p>開課日起已經過的上課週數（含申請當週）÷ 原方案週數。停課週和延長的週數不算；那一週沒上課，也算經過。</p></div>
+<div class="card"><h3>其他說明</h3><p>開課日是購課後當期的第一週。海外同學退款，會先扣除匯款手續費。</p></div>
+</div>
+</div></section>
+
+<section class="pg " id="certificate" data-ch="5" data-t="怎麼拿完課證書？" data-k="證明 結業 聯絡"><div class="in">
+<h2>怎麼拿完課證書？</h2>
+<p class="sub">參與課程的<b>所有同學</b>都可以領取，提供電子版本。</p><div class="cards " style="--n:3">
+<div class="card"><span class="no">1</span><h3>學期結束</h3><p>就可以申請。</p></div>
+<div class="card"><span class="no">2</span><h3>收申請表</h3><p>學期結束後兩週內，我們會 email 寄出【完課證書申請表】，請留意信箱。</p></div>
+<div class="card"><span class="no">3</span><h3>收證書</h3><p>申請截止後，一週內寄出證書。</p></div>
+</div><p class="tip">還有問題？問 <a href="https://lin.ee/ciPkSvH" target="_blank" rel="noopener">LINE 客服</a>，週一到週五 09:00–21:00。</p>
+</div></section>
+
+</main>
+
+<footer class="foot"><div>
+  <button type="button" id="prev"></button><span id="count" aria-live="polite"></span><button type="button" id="next"></button>
+</div></footer>
+
+<dialog id="dlg" aria-label="找內容">
+  <div class="dh"><input id="q" type="search" placeholder="例如：請假、錄影、退費" aria-label="搜尋手冊" autocomplete="off"><button type="button" id="close">關閉</button></div>
+  <div id="hits"></div>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const CH = ['先看這裡', '開課前', '約課', '上課', '課後', '其他規定'];
+const pages = [...document.querySelectorAll('.pg')];
+const wide = matchMedia('(min-width:960px)');
+const link = p => `<a href="#${p.id}">${p.dataset.t}</a>`;
+let cur = 0;
+
+/* 目錄、章節列、每頁的章節名稱 */
+$('#tabs').innerHTML = CH.slice(1).map((c, i) => `<a href="#${pages.find(p => p.dataset.ch == i + 1).id}" data-ch="${i + 1}">${c}</a>`).join('');
+$('#toc').innerHTML = CH.slice(1).map((c, i) => `<div class="card"><h3>${c}</h3>${pages.filter(p => p.dataset.ch == i + 1 && !('sub' in p.dataset)).map(link).join('')}</div>`).join('');
+/* 搜尋用的文字要在產生目錄後才取，封面、目錄、示範頁不列入 */
+const index = pages.slice(2).filter(p => !('sub' in p.dataset)).map(p => ({p, text: (p.textContent + ' ' + (p.dataset.k || '')).toLowerCase(), head: (p.dataset.t + ' ' + (p.dataset.k || '')).toLowerCase()}));
+
+function mark(i) {
+  cur = i;
+  document.querySelectorAll('#tabs a').forEach(a => a.dataset.ch === pages[i].dataset.ch ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+function show() {
+  const i = Math.max(0, pages.findIndex(p => '#' + p.id === location.hash));
+  mark(i);
+  pages.forEach((p, n) => p.classList.toggle('on', n === i));
+  $('#count').textContent = `${i + 1} / ${pages.length}`;
+  $('#prev').disabled = i === 0; $('#next').disabled = i === pages.length - 1;
+  $('#prev').textContent = i ? '‹ ' + pages[i - 1].dataset.t : '';
+  $('#next').textContent = pages[i + 1] ? pages[i + 1].dataset.t + ' ›' : '';
+  if (wide.matches) { $('#book').scrollTop = 0; scrollTo(0, 0); }
+}
+const go = d => { if (pages[cur + d]) location.hash = pages[cur + d].id; };
+$('#prev').onclick = () => go(-1);
+$('#next').onclick = () => go(1);
+addEventListener('hashchange', show);
+wide.addEventListener('change', () => { history.replaceState(null, '', '#' + pages[cur].id); show(); if (!wide.matches) pages[cur].scrollIntoView(); });
+addEventListener('scroll', () => {
+  if (wide.matches) return;
+  let i = 0; pages.forEach((p, n) => { if (p.getBoundingClientRect().top < 160) i = n; });
+  if (i !== cur) mark(i);
+}, {passive: true});
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); if (!$('#dlg').open) open_(); return; }
+  if (!wide.matches || $('#dlg').open || e.metaKey || e.ctrlKey || e.altKey || /INPUT|VIDEO/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') go(1);
+  if (e.key === 'ArrowLeft') go(-1);
+});
+
+/* 找內容 */
+function list() {
+  const w = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hit = index.filter(x => w.every(k => x.text.includes(k)));
+  if (w.length) hit.sort((a, b) => w.every(k => b.head.includes(k)) - w.every(k => a.head.includes(k)));
+  $('#hits').innerHTML = hit.map(x => `<a href="#${x.p.id}"><span>${CH[x.p.dataset.ch]}</span>${x.p.dataset.t}</a>`).join('') ||
+    '<p>找不到。換個說法試試，或<a style="display:inline;border:0;color:var(--teal)" href="https://lin.ee/ciPkSvH">問 LINE 客服</a>。</p>';
+}
+function open_() { $('#q').value = ''; list(); $('#dlg').showModal(); }
+$('#find').onclick = open_;
+$('#close').onclick = () => $('#dlg').close();
+$('#dlg').onclick = e => { if (e.target === $('#dlg') || e.target.closest('a')) $('#dlg').close(); };
+$('#q').oninput = list;
+$('#q').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('#hits a[href^="#"]')?.click(); };
+
+/* 示範畫面全螢幕（iPhone 只支援影片自己的全螢幕；圖片就開原圖） */
+document.querySelectorAll('.zoomin').forEach(b => b.onclick = () => {
+  const el = b.closest('.in').querySelector('video,img');
+  if (el.requestFullscreen) el.requestFullscreen();
+  else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen();
+  else open(el.src);
+});
+
+/* 確認清單記在這台裝置 */
+const boxes = [...document.querySelectorAll('.check input')];
+let saved = []; try { saved = JSON.parse(localStorage.getItem('gokan-original-check')) || []; } catch {}
+boxes.forEach((b, i) => { b.checked = !!saved[i]; b.onchange = () => { try { localStorage.setItem('gokan-original-check', JSON.stringify(boxes.map(x => x.checked))); } catch {} }; });
+
+/* 示範影片：看得到才播放；同學按暫停後就不再自動播 */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting: on}) => {
+    if (on && !v.dataset.stop) v.play().catch(() => {});
+    else if (!on) { v.dataset.auto = 1; v.pause(); }
+  }), {threshold: .5});
+  document.querySelectorAll('video').forEach(v => {
+    v.onpause = () => { if (!v.dataset.auto) v.dataset.stop = 1; delete v.dataset.auto; };
+    v.onplay = () => { delete v.dataset.stop; delete v.dataset.auto; };
+    io.observe(v);
+  });
+}
+show();
+</script>
+</body>
+</html>

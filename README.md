@@ -12,7 +12,8 @@
 | 起飛班（S8，新版型） | [https://nii.school/flying-s8/](https://nii.school/flying-s8/) | ✅ 上線 |
 | 起跑班（S8） | [https://niischool-tw.github.io/nii-student-handbooks/running/](https://niischool-tw.github.io/nii-student-handbooks/running/) | 🧪 測試中 |
 | 起飛班（S7） | [https://niischool-tw.github.io/nii-student-handbooks/flying/](https://niischool-tw.github.io/nii-student-handbooks/flying/) | 🧪 測試中 |
-| 語感練功坊（2027） | 尚未上線（本機 `gokan/`） | 🚧 草稿，待確認 |
+| 語感練功坊 2027（自由週新制版，`gokan/`） | https://nii.school/liangong-2027/ 目前還是舊版 | 🚧 新版待 Eli 確認上線 |
+| 語感練功坊 2027（原方案適用版，`gokan-original/`，圖片借用 `gokan/assets/`） | 網址未定 | 🚧 待 Eli 確認上線 |
 
 ## 給予回饋
 

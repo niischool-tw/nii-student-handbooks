@@ -32,6 +32,7 @@ Cloudflare Pages 都靠這個。但 Teachify 上沒有 assets 目錄，直接把
 所以**換圖時必須先讓新圖進 `main`**，否則線上手冊會抓不到。腳本的
 --check 會實際連線驗證每個 asset 是否 200，換圖後務必跑一次。
 """
+import base64
 import re
 import sys
 from pathlib import Path
@@ -58,15 +59,29 @@ TARGETS = {
                   '144d57a5-1dec-488a-98e3-304c5dca5235'),
     'gokan': ('liangong-2027', 'https://nii.school/liangong-2027/',
               '4fe81c09-1686-4285-9734-b6ca60893dc5'),
+    # 語感「原方案適用版」：開課快手的頁面還沒建立，Eli 同意後才建
+    'gokan-original': ('（未建立）', '（未定）', '（未建立）'),
 }
 
-ASSET_REF = re.compile(r'(src|href)="assets/')
+# main 上還是舊圖的檔案，先直接包進 HTML；新圖進 main 後從這裡拿掉
+INLINE = {'gokan/enter-classroom.png'}
+
+# 自己的 assets/，或借用別本的 ../<資料夾>/assets/（原方案適用版借用 gokan/ 的圖）
+ASSET_REF = re.compile(r'(src|href)="(?:\.\./([\w-]+)/)?assets/([^"]+)"')
+
+
+def asset_url(name, m):
+    folder, file = m.group(2) or name, m.group(3)
+    if f'{folder}/{file}' in INLINE:
+        data = base64.b64encode((ROOT / folder / 'assets' / file).read_bytes()).decode()
+        return f'data:image/png;base64,{data}'
+    return f'{ASSET_BASE}/{folder}/assets/{file}'
 
 
 def build(name):
     src = (ROOT / name / 'index.html').read_text(encoding='utf-8')
     before = len(ASSET_REF.findall(src))
-    out = ASSET_REF.sub(lambda m: f'{m.group(1)}="{ASSET_BASE}/{name}/assets/', src)
+    out = ASSET_REF.sub(lambda m: f'{m.group(1)}="{asset_url(name, m)}"', src)
     left = len(ASSET_REF.findall(out))
     if left:
         sys.exit(f'{name}: 轉換後仍有 {left} 處相對路徑，請檢查')
@@ -81,8 +96,8 @@ def build(name):
 
 def asset_urls(name):
     src = (ROOT / name / 'index.html').read_text(encoding='utf-8')
-    return sorted({f'{ASSET_BASE}/{name}/assets/{p}'
-                   for p in re.findall(r'(?:src|href)="assets/([^"]+)"', src)})
+    urls = {asset_url(name, m) for m in ASSET_REF.finditer(src)}
+    return sorted(u for u in urls if not u.startswith('data:'))
 
 
 def check_assets(name):
